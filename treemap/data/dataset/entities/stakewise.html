@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StakeWise: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>StakeWise</h1>
+<p><span class="chip">liquid staking protocol</span> <span class="mono muted">stakewise</span></p>
+<p><strong>How much ETH StakeWise has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 11 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under StakeWise. <span class="muted">Recorded for 90% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 80% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 5.0% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.0% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">190k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">380k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.7" y="234" text-anchor="middle">2022</text><text x="294.2" y="234" text-anchor="middle">2023</text><text x="409.8" y="234" text-anchor="middle">2024</text><text x="527.6" y="234" text-anchor="middle">2025</text><text x="643.1" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.7,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.6,218.0 69.8,218.0 72.0,218.0 74.2,218.0 76.4,218.0 78.7,217.1 80.9,213.6 83.1,212.9 85.3,207.7 87.6,207.4 89.8,206.9 92.0,205.8 94.2,205.6 96.4,205.5 98.7,204.8 100.9,204.3 103.1,204.2 105.3,203.8 107.6,203.5 109.8,203.1 112.0,203.1 114.2,202.3 116.4,201.2 118.7,200.9 120.9,200.8 123.1,200.7 125.3,200.3 127.6,200.2 129.8,199.8 132.0,199.4 134.2,199.3 136.4,199.2 138.7,199.1 140.9,198.4 143.1,198.2 145.3,198.0 147.6,198.0 149.8,197.9 152.0,197.9 154.2,197.7 156.4,197.6 158.7,197.5 160.9,197.5 163.1,197.1 165.3,196.9 167.6,196.8 169.8,196.6 172.0,196.0 174.2,195.7 176.4,195.4 178.7,195.4 180.9,195.0 183.1,194.5 185.3,193.2 187.6,192.4 189.8,190.8 192.0,189.6 194.2,189.5 196.4,189.1 198.7,188.6 200.9,188.5 203.1,188.4 205.3,188.4 207.6,188.4 209.8,188.4 212.0,188.0 214.2,179.7 216.4,179.6 218.7,179.3 220.9,178.9 223.1,178.8 225.3,177.6 227.6,177.5 229.8,177.4 232.0,176.9 234.2,176.9 236.4,176.8 238.7,176.7 240.9,176.7 243.1,176.7 245.3,176.7 247.6,176.7 249.8,176.7 252.0,176.7 254.2,176.7 256.4,176.7 258.7,176.7 260.9,176.6 263.1,176.5 265.3,176.4 267.6,176.1 269.8,175.8 272.0,175.5 274.2,175.1 276.4,174.9 278.7,174.4 280.9,174.2 283.1,174.1 285.3,173.6 287.6,173.4 289.8,173.2 292.0,173.1 294.2,172.9 296.4,172.6 298.7,172.2 300.9,171.9 303.1,171.7 305.3,171.5 307.6,171.3 309.8,170.9 312.0,170.8 314.2,170.6 316.4,170.3 318.7,170.0 320.9,169.9 323.1,169.9 325.3,169.8 327.6,169.7 329.8,169.6 332.0,169.5 334.2,170.6 336.4,170.7 338.7,170.9 340.9,170.8 343.1,170.7 345.3,170.0 347.6,169.9 349.8,169.8 352.0,169.7 354.2,169.6 356.4,169.6 358.7,169.5 360.9,169.4 363.1,169.3 365.3,169.0 367.6,168.7 369.8,168.4 372.0,167.6 374.2,167.2 376.4,166.3 378.7,166.3 380.9,166.2 383.1,166.1 385.3,166.2 387.6,166.0 389.8,166.0 392.0,166.0 394.2,166.1 396.4,165.9 398.7,165.7 400.9,168.3 403.1,168.8 405.3,169.3 407.6,169.0 409.8,168.7 412.0,168.6 414.2,168.6 416.4,168.7 418.7,168.7 420.9,169.3 423.1,169.0 425.3,168.8 427.6,168.5 429.8,168.6 432.0,168.5 434.2,168.8 436.4,168.8 438.7,168.7 440.9,169.1 443.1,169.2 445.3,169.6 447.6,169.8 449.8,169.3 452.0,169.2 454.2,169.3 456.4,170.1 458.7,170.5 460.9,169.5 463.1,167.7 465.3,166.1 467.6,165.1 469.8,163.5 472.0,163.3 474.2,163.1 476.4,162.8 478.7,162.8 480.9,159.7 483.1,159.6 485.3,159.2 487.6,157.9 489.8,157.3 492.0,156.7 494.2,156.0 496.4,155.7 498.7,154.7 500.9,153.2 503.1,153.6 505.3,153.3 507.6,153.0 509.8,151.8 512.0,147.6 514.2,147.2 516.4,148.0 518.7,146.5 520.9,144.0 523.1,150.1 525.3,143.4 527.6,143.0 529.8,142.5 532.0,142.1 534.2,134.1 536.4,122.9 538.7,113.3 540.9,102.5 543.1,94.6 545.3,97.0 547.6,79.1 549.8,71.1 552.0,75.9 554.2,73.2 556.4,70.5 558.7,59.1 560.9,44.9 563.1,41.7 565.3,38.4 567.6,30.5 569.8,45.7 572.0,43.1 574.2,22.3 576.4,22.9 578.7,18.7 580.9,17.6 583.1,15.9 585.3,10.8 587.6,10.0 589.8,16.2 592.0,24.2 594.2,50.0 596.4,60.5 598.7,53.7 600.9,54.5 603.1,54.6 605.3,54.5 607.6,51.6 609.8,51.2 612.0,43.9 614.2,42.8 616.4,40.9 618.7,41.8 620.9,40.8 623.1,40.5 625.3,37.4 627.6,35.4 629.8,36.4 632.0,32.0 634.2,31.6 636.4,38.1 638.7,36.3 640.9,37.7 643.1,38.0 645.3,33.9 647.6,29.5 649.8,28.7 652.0,28.4 654.2,27.3 656.4,31.0 658.7,30.0 660.9,30.4 663.1,33.8 665.3,28.1 667.6,28.9 669.8,28.1 672.0,40.7 674.2,42.9 676.4,41.7 678.7,45.7 680.9,48.5 683.1,48.6 685.3,42.3 687.6,42.3 689.8,52.4 692.0,41.3 694.2,41.6 696.4,42.3 698.7,42.6 700.9,42.5 703.1,42.4 705.3,41.2 707.6,37.2 709.8,36.7 712.0,35.7 714.2,35.8 716.4,34.7 718.7,34.7 720.9,29.2 723.1,29.6 725.3,29.6 727.6,28.8 729.8,52.9 732.0,47.4 734.2,47.5 736.4,47.8 738.7,47.5 740.9,46.0 743.1,45.6 745.3,42.5 747.6,46.0 749.8,45.5 752.0,49.2"><title>Allocator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">308,503</td>
+<td class="num hide-sm">3,291</td><td class="num">380,224</td>
+<td class="num hide-sm">2025-07-15</td><td class="num hide-sm">2021-02-23</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">4,603</td>
+<td class="num">43%</td><td>Nethermind 49%, Geth 28%, Besu 15%, Reth 8%</td><td>Teku 74%, Lighthouse 18%, Prysm 5%, Lodestar 2%, Grandine <1%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xac0f…2885</td><td class="num">145,107</td><td class="num hide-sm">176,320</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xe6d8…6c08</td><td class="num">58,611</td><td class="num hide-sm">93,824</td></tr><tr><td>StakeWise › StakeWise V2 pool (sETH2) › Withdraws to 0x2296…f079</td><td class="num">0</td><td class="num hide-sm">87,936</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xb266…305b</td><td class="num">24,480</td><td class="num hide-sm">81,280</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0x4fef…47df</td><td class="num">26,048</td><td class="num hide-sm">74,208</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Other rationales (60)</td><td class="num">19,615</td><td class="num hide-sm">20,832</td></tr><tr><td>StakeWise › StakeWise Solos › Deposited via 0xeadc…ceca</td><td class="num">0</td><td class="num hide-sm">12,192</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0x663a…44a6</td><td class="num">8,676</td><td class="num hide-sm">8,676</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0x4aaf…744d</td><td class="num">8,261</td><td class="num hide-sm">8,261</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xb36f…8113</td><td class="num">1,643</td><td class="num hide-sm">6,272</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xb144…94e8</td><td class="num">5,584</td><td class="num hide-sm">5,584</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0x3be0…6a94</td><td class="num">0</td><td class="num hide-sm">5,408</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0xa8cb…9e97</td><td class="num">5,338</td><td class="num hide-sm">5,338</td></tr><tr><td>StakeWise › StakeWise V3 vaults › Withdraws to 0x47fd…8034</td><td class="num">5,140</td><td class="num hide-sm">5,140</td></tr></tbody></table></div>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x2296e122c1a20fca3cac3371357bdad3be0df079">0x2296e122c1a20fca3cac3371357bdad3be0df079</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0x3a0008a588772446f6e656133c2d5029cc4fc20e">0x3a0008a588772446f6e656133c2d5029cc4fc20e</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0xeadcba8bf9aca93f627f31fb05470f5a0686ceca">0xeadcba8bf9aca93f627f31fb05470f5a0686ceca</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

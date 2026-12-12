@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entities in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../">Dataset</a></p>
+<h1>Entities in the validator set</h1>
+<p>Every organisation the attributions name, with the stake it holds as allocator and as operator on 2026-12-11
+(ETH). Each page shows its roles over time since the beacon chain's genesis, including those of custodian and
+principal.</p>
+<p class="muted">* Operators are recorded for 80% of active stake (allocators for
+90%), only where specific evidence names them, so the operator column is a lower bound.
+Custodians (5.0%) and principals (6.0%) are recorded for too little
+of the stake to compare organisations here, and are shown on each organisation's page.</p>
+<input type="search" id="q" placeholder="Search by name or former name, e.g. Figment, Lido, Huobi" aria-label="Search entities" autofocus>
+<div class="table-wrap"><table id="t"><thead><tr><th>Entity</th><th class="hide-sm">Kind</th><th class="num">Allocator</th><th class="num">Operator*</th>
+<th class="hide-sm">Owner</th></tr></thead><tbody>
+<tr data-q="lido lido "><td><a href="lido.html">Lido</a></td>
+<td class="hide-sm">protocol</td><td class="num" data-v="9580255">9,580,255</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitmine bitmine "><td><a href="bitmine.html">BitMine</a></td>
+<td class="hide-sm">treasury company</td><td class="num" data-v="5394601">5,394,601</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="coinbase coinbase "><td><a href="coinbase.html">Coinbase</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="4751695">4,751,695</td><td class="num" data-v="4231568">4,231,568</td>
+<td class="hide-sm"></td></tr><tr data-q="mavan mavan bitmine"><td><a href="mavan.html">MAVAN</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="0"></td><td class="num" data-v="3634421">3,634,421</td>
+<td class="hide-sm">BitMine</td></tr><tr data-q="binance binance "><td><a href="binance.html">Binance</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="3114156">3,114,156</td><td class="num" data-v="3114156">3,114,156</td>
+<td class="hide-sm"></td></tr><tr data-q="staked kraken staking (formerly staked) kraken staked"><td><a href="staked.html">Kraken Staking (formerly Staked)</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="134155">134,155</td><td class="num" data-v="3096270">3,096,270</td>
+<td class="hide-sm">Kraken</td></tr><tr data-q="figment figment "><td><a href="figment.html">Figment</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="1957218">1,957,218</td><td class="num" data-v="2218726">2,218,726</td>
+<td class="hide-sm"></td></tr><tr data-q="etherfi ether.fi "><td><a href="etherfi.html">ether.fi</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="1799465">1,799,465</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="kraken kraken "><td><a href="kraken.html">Kraken</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="1604036">1,604,036</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="blockdaemon blockdaemon "><td><a href="blockdaemon.html">Blockdaemon</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="997389">997,389</td><td class="num" data-v="1253941">1,253,941</td>
+<td class="hide-sm"></td></tr><tr data-q="p2p p2p.org "><td><a href="p2p.html">P2P.org</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="538187">538,187</td><td class="num" data-v="1162479">1,162,479</td>
+<td class="hide-sm"></td></tr><tr data-q="galaxy galaxy "><td><a href="galaxy.html">Galaxy</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="751992">751,992</td><td class="num" data-v="1071591">1,071,591</td>
+<td class="hide-sm"></td></tr><tr data-q="everstake everstake "><td><a href="everstake.html">Everstake</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="964644">964,644</td><td class="num" data-v="1064729">1,064,729</td>
+<td class="hide-sm"></td></tr><tr data-q="attestant attestant bitwise"><td><a href="attestant.html">Attestant</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="560918">560,918</td><td class="num" data-v="987229">987,229</td>
+<td class="hide-sm">Bitwise</td></tr><tr data-q="okx okx "><td><a href="okx.html">OKX</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="836206">836,206</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="kiln kiln "><td><a href="kiln.html">Kiln</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="821495">821,495</td><td class="num" data-v="824097">824,097</td>
+<td class="hide-sm"></td></tr><tr data-q="allnodes allnodes "><td><a href="allnodes.html">Allnodes</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="250313">250,313</td><td class="num" data-v="762672">762,672</td>
+<td class="hide-sm"></td></tr><tr data-q="upbit upbit "><td><a href="upbit.html">Upbit</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="691232">691,232</td><td class="num" data-v="691232">691,232</td>
+<td class="hide-sm"></td></tr><tr data-q="stakefish stakefish "><td><a href="stakefish.html">stakefish</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="394749">394,749</td><td class="num" data-v="668547">668,547</td>
+<td class="hide-sm"></td></tr><tr data-q="bitcoin-suisse bitcoin suisse "><td><a href="bitcoin-suisse.html">Bitcoin Suisse</a></td>
+<td class="hide-sm">broker</td><td class="num" data-v="617533">617,533</td><td class="num" data-v="599231">599,231</td>
+<td class="hide-sm"></td></tr><tr data-q="twinstake twinstake "><td><a href="twinstake.html">Twinstake</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="170709">170,709</td><td class="num" data-v="492805">492,805</td>
+<td class="hide-sm"></td></tr><tr data-q="infstones infstones "><td><a href="infstones.html">InfStones</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="61648">61,648</td><td class="num" data-v="479133">479,133</td>
+<td class="hide-sm"></td></tr><tr data-q="rocket-pool rocket pool "><td><a href="rocket-pool.html">Rocket Pool</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="470931">470,931</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="grayscale grayscale "><td><a href="grayscale.html">Grayscale</a></td>
+<td class="hide-sm">asset manager</td><td class="num" data-v="455267">455,267</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="hashkey-cloud hashkey cloud "><td><a href="hashkey-cloud.html">HashKey Cloud</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="415071">415,071</td>
+<td class="hide-sm"></td></tr><tr data-q="ebunker ebunker "><td><a href="ebunker.html">ebunker</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="8267">8,267</td><td class="num" data-v="360507">360,507</td>
+<td class="hide-sm"></td></tr><tr data-q="stakin stakin the tie"><td><a href="stakin.html">Stakin</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="352779">352,779</td>
+<td class="hide-sm">The Tie</td></tr><tr data-q="dsrv dsrv "><td><a href="dsrv.html">DSRV</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="329169">329,169</td>
+<td class="hide-sm"></td></tr><tr data-q="luganodes luganodes "><td><a href="luganodes.html">Luganodes</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="316686">316,686</td>
+<td class="hide-sm"></td></tr><tr data-q="stakewise stakewise "><td><a href="stakewise.html">StakeWise</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="308503">308,503</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="liquid-collective liquid collective "><td><a href="liquid-collective.html">Liquid Collective</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="276960">276,960</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="stakely stakely "><td><a href="stakely.html">Stakely</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="245">245</td><td class="num" data-v="272873">272,873</td>
+<td class="hide-sm"></td></tr><tr data-q="rocklogic rocklogic "><td><a href="rocklogic.html">RockLogic</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="267535">267,535</td>
+<td class="hide-sm"></td></tr><tr data-q="launchnodes launchnodes "><td><a href="launchnodes.html">Launchnodes</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="267526">267,526</td>
+<td class="hide-sm"></td></tr><tr data-q="prysmatic-labs prysmatic labs offchain labs"><td><a href="prysmatic-labs.html">Prysmatic Labs</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="4608">4,608</td><td class="num" data-v="267209">267,209</td>
+<td class="hide-sm">Offchain Labs</td></tr><tr data-q="simply-staking simply staking "><td><a href="simply-staking.html">Simply Staking</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="264823">264,823</td>
+<td class="hide-sm"></td></tr><tr data-q="chainlayer chainlayer "><td><a href="chainlayer.html">ChainLayer</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="262608">262,608</td>
+<td class="hide-sm"></td></tr><tr data-q="rockawayx rockawayx "><td><a href="rockawayx.html">RockawayX</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="262595">262,595</td>
+<td class="hide-sm"></td></tr><tr data-q="blockscape blockscape "><td><a href="blockscape.html">Blockscape</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="224">224</td><td class="num" data-v="261954">261,954</td>
+<td class="hide-sm"></td></tr><tr data-q="sigma-prime sigma prime "><td><a href="sigma-prime.html">Sigma Prime</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="261282">261,282</td>
+<td class="hide-sm"></td></tr><tr data-q="gateway-fm gateway.fm "><td><a href="gateway-fm.html">Gateway.fm</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="261025">261,025</td>
+<td class="hide-sm"></td></tr><tr data-q="parafi-technologies parafi technologies "><td><a href="parafi-technologies.html">ParaFi Technologies</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="260660">260,660</td>
+<td class="hide-sm"></td></tr><tr data-q="senseinode senseinode "><td><a href="senseinode.html">SenseiNode</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="64">64</td><td class="num" data-v="259216">259,216</td>
+<td class="hide-sm"></td></tr><tr data-q="develp develp "><td><a href="develp.html">Develp</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="259139">259,139</td>
+<td class="hide-sm"></td></tr><tr data-q="kukis-global kukis global "><td><a href="kukis-global.html">Kukis Global</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="259107">259,107</td>
+<td class="hide-sm"></td></tr><tr data-q="solstice solstice "><td><a href="solstice.html">Solstice</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="259107">259,107</td>
+<td class="hide-sm"></td></tr><tr data-q="staking-facilities staking facilities "><td><a href="staking-facilities.html">Staking Facilities</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="256773">256,773</td>
+<td class="hide-sm"></td></tr><tr data-q="chainsafe chainsafe "><td><a href="chainsafe.html">ChainSafe</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="255171">255,171</td>
+<td class="hide-sm"></td></tr><tr data-q="rockx rockx "><td><a href="rockx.html">RockX</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="253440">253,440</td>
+<td class="hide-sm"></td></tr><tr data-q="gemini gemini "><td><a href="gemini.html">Gemini</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="235829">235,829</td><td class="num" data-v="235829">235,829</td>
+<td class="hide-sm"></td></tr><tr data-q="mantle mantle "><td><a href="mantle.html">Mantle</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="220096">220,096</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="gate gate "><td><a href="gate.html">Gate</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="182912">182,912</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="nodemonster nodemonster "><td><a href="nodemonster.html">NodeMonster</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="145357">145,357</td>
+<td class="hide-sm"></td></tr><tr data-q="kelp kelp dao "><td><a href="kelp.html">Kelp DAO</a></td>
+<td class="hide-sm">liquid restaking protocol</td><td class="num" data-v="143328">143,328</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="coinspot coinspot "><td><a href="coinspot.html">CoinSpot</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="137696">137,696</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="revolut revolut "><td><a href="revolut.html">Revolut</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="127648">127,648</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bithumb bithumb "><td><a href="bithumb.html">Bithumb</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="108639">108,639</td><td class="num" data-v="108543">108,543</td>
+<td class="hide-sm"></td></tr><tr data-q="chainnodes chainnodes "><td><a href="chainnodes.html">Chainnodes</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="103360">103,360</td>
+<td class="hide-sm"></td></tr><tr data-q="golem-foundation golem foundation "><td><a href="golem-foundation.html">Golem Foundation</a></td>
+<td class="hide-sm">foundation</td><td class="num" data-v="100354">100,354</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="nethermind nethermind "><td><a href="nethermind.html">Nethermind</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="5233">5,233</td><td class="num" data-v="87026">87,026</td>
+<td class="hide-sm"></td></tr><tr data-q="bitbank bitbank "><td><a href="bitbank.html">bitbank</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="81489">81,489</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="etoro etoro "><td><a href="etoro.html">eToro</a></td>
+<td class="hide-sm">broker</td><td class="num" data-v="75840">75,840</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="htx htx  huobi"><td><a href="htx.html">HTX</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="70622">70,622</td><td class="num" data-v="13086">13,086</td>
+<td class="hide-sm"></td></tr><tr data-q="ethereum-foundation ethereum foundation "><td><a href="ethereum-foundation.html">Ethereum Foundation</a></td>
+<td class="hide-sm">foundation</td><td class="num" data-v="69632">69,632</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="dappnode dappnode "><td><a href="dappnode.html">Dappnode</a></td>
+<td class="hide-sm">provider</td><td class="num" data-v="69025">69,025</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitvavo bitvavo "><td><a href="bitvavo.html">Bitvavo</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="67820">67,820</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="chorus-one chorus one bitwise"><td><a href="chorus-one.html">Chorus One</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="0"></td><td class="num" data-v="58611">58,611</td>
+<td class="hide-sm">Bitwise</td></tr><tr data-q="next-finance-tech next finance tech "><td><a href="next-finance-tech.html">Next Finance Tech</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="54140">54,140</td><td class="num" data-v="54140">54,140</td>
+<td class="hide-sm"></td></tr><tr data-q="finoa-consensus-services finoa consensus services "><td><a href="finoa-consensus-services.html">Finoa Consensus Services</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="53568">53,568</td>
+<td class="hide-sm"></td></tr><tr data-q="bitfinex bitfinex "><td><a href="bitfinex.html">Bitfinex</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="52096">52,096</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitstamp bitstamp "><td><a href="bitstamp.html">Bitstamp</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="50752">50,752</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="ethernodes ethernodes "><td><a href="ethernodes.html">Ethernodes</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="46411">46,411</td>
+<td class="hide-sm"></td></tr><tr data-q="frax frax finance "><td><a href="frax.html">Frax Finance</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="45056">45,056</td><td class="num" data-v="45056">45,056</td>
+<td class="hide-sm"></td></tr><tr data-q="stader stader labs "><td><a href="stader.html">Stader Labs</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="43584">43,584</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="stakehound stakehound "><td><a href="stakehound.html">StakeHound</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="37504">37,504</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="consensys consensys "><td><a href="consensys.html">Consensys</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="34112">34,112</td><td class="num" data-v="34112">34,112</td>
+<td class="hide-sm"></td></tr><tr data-q="maicoin maicoin "><td><a href="maicoin.html">MaiCoin</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="27264">27,264</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="wex wex (former funds; holder unknown) "><td><a href="wex.html">WEX (former funds; holder unknown)</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="20800">20,800</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="kucoin kucoin "><td><a href="kucoin.html">KuCoin</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="20000">20,000</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bedrock bedrock "><td><a href="bedrock.html">Bedrock</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="18998">18,998</td><td class="num" data-v="8790">8,790</td>
+<td class="hide-sm"></td></tr><tr data-q="swell swell "><td><a href="swell.html">Swell</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="18176">18,176</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitget bitget "><td><a href="bitget.html">Bitget</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="13248">13,248</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="cryptostake cryptostake "><td><a href="cryptostake.html">CryptoStake</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="12704">12,704</td><td class="num" data-v="12288">12,288</td>
+<td class="hide-sm"></td></tr><tr data-q="crypto-com crypto.com "><td><a href="crypto-com.html">Crypto.com</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="10535">10,535</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="nodedao nodedao "><td><a href="nodedao.html">NodeDAO</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="9536">9,536</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="ankr ankr "><td><a href="ankr.html">Ankr</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="8032">8,032</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="pier-two pier two mavan"><td><a href="pier-two.html">Pier Two</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="7904">7,904</td>
+<td class="hide-sm">MAVAN</td></tr><tr data-q="puffer puffer "><td><a href="puffer.html">Puffer</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="7840">7,840</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="hashkey-exchange hashkey exchange "><td><a href="hashkey-exchange.html">HashKey Exchange</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="7534">7,534</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="xhash xhash "><td><a href="xhash.html">XHash</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="6963">6,963</td><td class="num" data-v="6400">6,400</td>
+<td class="hide-sm"></td></tr><tr data-q="bridgetower-capital bridgetower capital "><td><a href="bridgetower-capital.html">Bridgetower Capital</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="4512">4,512</td>
+<td class="hide-sm"></td></tr><tr data-q="bitpie bitpie "><td><a href="bitpie.html">Bitpie</a></td>
+<td class="hide-sm">wallet</td><td class="num" data-v="4096">4,096</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="paralinker paralinker "><td><a href="paralinker.html">Paralinker</a></td>
+<td class="hide-sm">staking provider</td><td class="num" data-v="3584">3,584</td><td class="num" data-v="3584">3,584</td>
+<td class="hide-sm"></td></tr><tr data-q="bitrue bitrue "><td><a href="bitrue.html">Bitrue</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="3072">3,072</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="ssv-labs ssv labs "><td><a href="ssv-labs.html">SSV Labs</a></td>
+<td class="hide-sm">provider</td><td class="num" data-v="2876">2,876</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="cryptomanufaktur cryptomanufaktur "><td><a href="cryptomanufaktur.html">CryptoManufaktur</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="2784">2,784</td>
+<td class="hide-sm"></td></tr><tr data-q="sharedstake sharedstake "><td><a href="sharedstake.html">SharedStake</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="1280">1,280</td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="a41 a41 "><td><a href="a41.html">A41</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="anyblock-analytics anyblock analytics "><td><a href="anyblock-analytics.html">Anyblock Analytics</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitflyer bitflyer "><td><a href="bitflyer.html">bitFlyer</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitpanda bitpanda "><td><a href="bitpanda.html">Bitpanda</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bitwise bitwise "><td><a href="bitwise.html">Bitwise</a></td>
+<td class="hide-sm">asset manager</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="blackrock blackrock "><td><a href="blackrock.html">BlackRock</a></td>
+<td class="hide-sm">asset manager</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="bridgetower bridgetower "><td><a href="bridgetower.html">Bridgetower</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="celsius celsius "><td><a href="celsius.html">Celsius</a></td>
+<td class="hide-sm">lender</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="certus-one certus one "><td><a href="certus-one.html">Certus One</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="chainup chainup "><td><a href="chainup.html">ChainUp</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="coinex coinex "><td><a href="coinex.html">CoinEx</a></td>
+<td class="hide-sm">exchange</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="cosmostation cosmostation "><td><a href="cosmostation.html">Cosmostation</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="cream cream finance "><td><a href="cream.html">CREAM Finance</a></td>
+<td class="hide-sm">liquid staking protocol</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="hashhub hashhub "><td><a href="hashhub.html">HashHub</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="jump-crypto jump crypto "><td><a href="jump-crypto.html">Jump Crypto</a></td>
+<td class="hide-sm">node operator</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="offchain-labs offchain labs "><td><a href="offchain-labs.html">Offchain Labs</a></td>
+<td class="hide-sm">company</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="renzo renzo "><td><a href="renzo.html">Renzo</a></td>
+<td class="hide-sm">liquid restaking protocol</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="sharplink sharplink  sharplink gaming"><td><a href="sharplink.html">Sharplink</a></td>
+<td class="hide-sm">treasury company</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="the-tie the tie "><td><a href="the-tie.html">The Tie</a></td>
+<td class="hide-sm">company</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="thedao-security-fund thedao security fund "><td><a href="thedao-security-fund.html">TheDAO Security Fund</a></td>
+<td class="hide-sm">foundation</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr><tr data-q="whale-eth whale.eth "><td><a href="whale-eth.html">whale.eth</a></td>
+<td class="hide-sm">individual</td><td class="num" data-v="0"></td><td class="num" data-v="0"></td>
+<td class="hide-sm"></td></tr>
+</tbody></table></div>
+<script>
+const q = document.getElementById('q'), tb = document.querySelector('#t tbody');
+const apply = () => { const v = q.value.toLowerCase();
+  for (const r of tb.rows) r.style.display = r.dataset.q.includes(v) ? '' : 'none'; };
+q.addEventListener('input', apply);
+const p = new URLSearchParams(location.search).get('q'); if (p) { q.value = p; apply(); }
+document.querySelectorAll('#t th').forEach((th, i) => th.addEventListener('click', () => {
+  const num = th.classList.contains('num'), dir = th.dataset.dir === 'asc' ? -1 : 1; th.dataset.dir = dir > 0 ? 'asc' : 'desc';
+  const key = r => num ? +(r.cells[i].dataset.v || 0) : r.cells[i].textContent.trim();
+  [...tb.rows].sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * (num ? -dir : dir))
+    .forEach(r => tb.appendChild(r)); }));
+</script>
+</main>
+</body>
+</html>

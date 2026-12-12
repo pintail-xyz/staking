@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoManufaktur: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>CryptoManufaktur</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">cryptomanufaktur</span></p>
+<p><strong>How much ETH CryptoManufaktur has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 11 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under CryptoManufaktur. <span class="muted">Recorded for 90% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 80% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 5.0% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.0% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">175k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">351k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.7" y="234" text-anchor="middle">2022</text><text x="294.2" y="234" text-anchor="middle">2023</text><text x="409.8" y="234" text-anchor="middle">2024</text><text x="527.6" y="234" text-anchor="middle">2025</text><text x="643.1" y="234" text-anchor="middle">2026</text><line class="event" x1="234.2" x2="234.2" y1="10" y2="218"/><text class="event-n" x="237.2" y="20">1</text><line class="event" x1="474.2" x2="474.2" y1="10" y2="218"/><text class="event-n" x="477.2" y="20">2</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.7,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.6,218.0 69.8,218.0 72.0,218.0 74.2,218.0 76.4,218.0 78.7,218.0 80.9,218.0 83.1,218.0 85.3,218.0 87.6,218.0 89.8,218.0 92.0,218.0 94.2,218.0 96.4,218.0 98.7,218.0 100.9,218.0 103.1,218.0 105.3,218.0 107.6,218.0 109.8,218.0 112.0,218.0 114.2,218.0 116.4,218.0 118.7,218.0 120.9,218.0 123.1,218.0 125.3,218.0 127.6,218.0 129.8,218.0 132.0,218.0 134.2,218.0 136.4,218.0 138.7,218.0 140.9,218.0 143.1,218.0 145.3,218.0 147.6,218.0 149.8,218.0 152.0,218.0 154.2,218.0 156.4,218.0 158.7,218.0 160.9,218.0 163.1,218.0 165.3,218.0 167.6,218.0 169.8,218.0 172.0,218.0 174.2,218.0 176.4,218.0 178.7,218.0 180.9,218.0 183.1,218.0 185.3,218.0 187.6,218.0 189.8,218.0 192.0,218.0 194.2,218.0 196.4,218.0 198.7,218.0 200.9,218.0 203.1,218.0 205.3,218.0 207.6,218.0 209.8,218.0 212.0,218.0 214.2,214.5 216.4,214.5 218.7,214.4 220.9,214.3 223.1,214.2 225.3,214.1 227.6,214.1 229.8,214.1 232.0,214.1 234.2,214.1 236.4,214.1 238.7,214.1 240.9,213.8 243.1,212.5 245.3,212.2 247.6,212.2 249.8,211.8 252.0,211.4 254.2,210.8 256.4,210.3 258.7,210.1 260.9,209.2 263.1,204.2 265.3,201.3 267.6,200.7 269.8,199.5 272.0,196.2 274.2,177.8 276.4,173.2 278.7,171.1 280.9,168.3 283.1,167.0 285.3,165.7 287.6,164.9 289.8,164.2 292.0,164.1 294.2,164.0 296.4,163.8 298.7,163.6 300.9,163.5 303.1,159.8 305.3,159.2 307.6,156.1 309.8,155.1 312.0,140.3 314.2,136.0 316.4,126.0 318.7,122.1 320.9,119.0 323.1,116.3 325.3,114.6 327.6,111.5 329.8,105.7 332.0,101.3 334.2,98.9 336.4,96.4 338.7,94.0 340.9,86.5 343.1,79.5 345.3,78.9 347.6,74.4 349.8,69.0 352.0,65.2 354.2,60.4 356.4,58.2 358.7,55.4 360.9,52.3 363.1,50.9 365.3,47.0 367.6,42.6 369.8,39.9 372.0,36.7 374.2,31.6 376.4,24.4 378.7,18.9 380.9,16.9 383.1,15.9 385.3,15.9 387.6,15.7 389.8,15.6 392.0,14.4 394.2,14.3 396.4,14.1 398.7,14.0 400.9,14.0 403.1,14.1 405.3,14.1 407.6,14.1 409.8,13.6 412.0,13.3 414.2,13.1 416.4,13.1 418.7,12.6 420.9,12.0 423.1,11.3 425.3,10.1 427.6,10.0 429.8,10.0 432.0,15.8 434.2,21.7 436.4,23.0 438.7,30.1 440.9,32.5 443.1,34.1 445.3,34.1 447.6,34.3 449.8,34.5 452.0,34.8 454.2,34.8 456.4,31.8 458.7,31.0 460.9,31.8 463.1,32.7 465.3,32.7 467.6,34.2 469.8,34.4 472.0,34.8 474.2,35.2 476.4,35.7 478.7,36.9 480.9,37.1 483.1,37.5 485.3,38.4 487.6,38.4 489.8,39.2 492.0,39.6 494.2,39.6 496.4,39.8 498.7,41.9 500.9,41.4 503.1,42.4 505.3,42.4 507.6,42.4 509.8,47.0 512.0,47.8 514.2,47.8 516.4,47.5 518.7,47.8 520.9,49.8 523.1,63.4 525.3,64.0 527.6,64.3 529.8,64.6 532.0,65.5 534.2,66.5 536.4,67.2 538.7,68.5 540.9,68.5 543.1,69.2 545.3,69.8 547.6,70.1 549.8,70.9 552.0,70.9 554.2,70.9 556.4,71.5 558.7,72.5 560.9,72.9 563.1,73.8 565.3,74.7 567.6,75.1 569.8,76.8 572.0,77.3 574.2,77.7 576.4,77.7 578.7,78.0 580.9,78.5 583.1,77.9 585.3,78.1 587.6,78.5 589.8,80.3 592.0,82.0 594.2,82.3 596.4,82.9 598.7,84.1 600.9,85.0 603.1,85.8 605.3,86.6 607.6,87.3 609.8,87.9 612.0,87.9 614.2,87.9 616.4,87.9 618.7,87.9 620.9,87.9 623.1,87.9 625.3,87.9 627.6,87.9 629.8,87.9 632.0,87.9 634.2,92.4 636.4,98.2 638.7,103.5 640.9,108.7 643.1,113.6 645.3,118.1 647.6,122.1 649.8,126.4 652.0,130.5 654.2,135.7 656.4,139.4 658.7,143.5 660.9,148.3 663.1,152.1 665.3,154.8 667.6,157.5 669.8,159.8 672.0,162.4 674.2,165.0 676.4,167.2 678.7,169.7 680.9,173.7 683.1,175.9 685.3,177.7 687.6,179.4 689.8,181.2 692.0,182.7 694.2,184.2 696.4,185.8 698.7,187.2 700.9,188.3 703.1,189.8 705.3,190.9 707.6,191.7 709.8,192.6 712.0,193.5 714.2,194.4 716.4,195.1 718.7,196.0 720.9,196.8 723.1,197.4 725.3,198.1 727.6,198.7 729.8,199.5 732.0,200.3 734.2,200.9 736.4,201.5 738.7,202.2 740.9,202.7 743.1,205.8 745.3,209.1 747.6,213.3 749.8,215.9 752.0,216.3"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">2,784</td>
+<td class="num hide-sm">87</td><td class="num">350,624</td>
+<td class="num hide-sm">2024-02-27</td><td class="num hide-sm">2022-04-26</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 24 June 2022: Added to Lido's registry as operator 1/23, named "CryptoManufaktur" (<a href="https://etherscan.io/tx/0xd08aa7c37faf58cea71921c1935c4092cfc750a29d222a86149bf8c0a62cf851">transaction</a>)</li><li><span class="n">2</span> 19 July 2024: Lido operator 1/23 passed to <a href="galaxy.html">Galaxy</a> (<a href="../decisions/0286-galaxy-lido-operators.html">decision</a>)</li></ol>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0286-galaxy-lido-operators.html">0286</a> Lido&#x27;s operator group 4.31 (&quot;Galaxy&quot;) and the operators it lists are run by Galaxy, from Galaxy&#x27;s acquisition of CryptoManufaktur&#x27;s assets.</li><li><a href="../decisions/0313-cryptomanufaktur.html">0313</a> Defines CryptoManufaktur (node operator)</li><li><a href="../decisions/0314-cryptomanufaktur-lido-operator.html">0314</a> Lido operator 1/23 was CryptoManufaktur&#x27;s until Galaxy acquired its assets in July 2024.</li></ul>
+</main>
+</body>
+</html>

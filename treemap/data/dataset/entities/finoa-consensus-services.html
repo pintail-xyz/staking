@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finoa Consensus Services: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Finoa Consensus Services</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">finoa-consensus-services</span></p>
+<p><strong>How much ETH Finoa Consensus Services has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 11 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Finoa Consensus Services. <span class="muted">Recorded for 90% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 80% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 5.0% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.0% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">45k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">90k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.7" y="234" text-anchor="middle">2022</text><text x="294.2" y="234" text-anchor="middle">2023</text><text x="409.8" y="234" text-anchor="middle">2024</text><text x="527.6" y="234" text-anchor="middle">2025</text><text x="643.1" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.7,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.6,218.0 69.8,218.0 72.0,218.0 74.2,218.0 76.4,218.0 78.7,218.0 80.9,218.0 83.1,218.0 85.3,218.0 87.6,218.0 89.8,218.0 92.0,218.0 94.2,218.0 96.4,218.0 98.7,218.0 100.9,218.0 103.1,218.0 105.3,218.0 107.6,218.0 109.8,218.0 112.0,218.0 114.2,218.0 116.4,218.0 118.7,218.0 120.9,218.0 123.1,218.0 125.3,218.0 127.6,218.0 129.8,218.0 132.0,218.0 134.2,218.0 136.4,218.0 138.7,218.0 140.9,218.0 143.1,218.0 145.3,218.0 147.6,218.0 149.8,218.0 152.0,218.0 154.2,218.0 156.4,218.0 158.7,218.0 160.9,218.0 163.1,218.0 165.3,218.0 167.6,218.0 169.8,218.0 172.0,218.0 174.2,218.0 176.4,218.0 178.7,218.0 180.9,218.0 183.1,218.0 185.3,218.0 187.6,218.0 189.8,218.0 192.0,218.0 194.2,218.0 196.4,218.0 198.7,218.0 200.9,218.0 203.1,218.0 205.3,218.0 207.6,218.0 209.8,218.0 212.0,218.0 214.2,218.0 216.4,218.0 218.7,218.0 220.9,218.0 223.1,218.0 225.3,218.0 227.6,218.0 229.8,218.0 232.0,218.0 234.2,218.0 236.4,218.0 238.7,218.0 240.9,218.0 243.1,218.0 245.3,218.0 247.6,218.0 249.8,218.0 252.0,218.0 254.2,218.0 256.4,218.0 258.7,218.0 260.9,218.0 263.1,218.0 265.3,218.0 267.6,218.0 269.8,218.0 272.0,218.0 274.2,218.0 276.4,218.0 278.7,218.0 280.9,218.0 283.1,218.0 285.3,218.0 287.6,218.0 289.8,218.0 292.0,218.0 294.2,218.0 296.4,218.0 298.7,218.0 300.9,218.0 303.1,218.0 305.3,218.0 307.6,218.0 309.8,218.0 312.0,218.0 314.2,218.0 316.4,218.0 318.7,218.0 320.9,218.0 323.1,218.0 325.3,218.0 327.6,218.0 329.8,218.0 332.0,218.0 334.2,218.0 336.4,218.0 338.7,218.0 340.9,218.0 343.1,218.0 345.3,218.0 347.6,218.0 349.8,217.9 352.0,217.9 354.2,217.9 356.4,217.8 358.7,217.8 360.9,217.8 363.1,217.6 365.3,217.6 367.6,217.6 369.8,217.6 372.0,217.6 374.2,217.6 376.4,217.6 378.7,216.1 380.9,216.1 383.1,216.1 385.3,216.1 387.6,216.1 389.8,216.2 392.0,216.2 394.2,216.2 396.4,217.7 398.7,216.5 400.9,213.6 403.1,207.6 405.3,206.1 407.6,203.2 409.8,201.7 412.0,200.6 414.2,194.7 416.4,172.4 418.7,145.7 420.9,130.9 423.1,116.1 425.3,92.4 427.6,92.4 429.8,83.5 432.0,83.5 434.2,71.6 436.4,71.6 438.7,71.6 440.9,53.8 443.1,53.8 445.3,44.9 447.6,44.9 449.8,44.9 452.0,44.9 454.2,44.9 456.4,44.9 458.7,43.4 460.9,39.7 463.1,10.0 465.3,10.0 467.6,10.0 469.8,17.4 472.0,17.4 474.2,17.4 476.4,17.4 478.7,17.4 480.9,47.1 483.1,47.1 485.3,47.1 487.6,47.1 489.8,47.1 492.0,47.1 494.2,47.1 496.4,47.1 498.7,47.1 500.9,47.1 503.1,47.1 505.3,47.1 507.6,61.9 509.8,61.9 512.0,61.9 514.2,81.1 516.4,79.3 518.7,79.3 520.9,79.3 523.1,79.3 525.3,79.3 527.6,79.3 529.8,79.3 532.0,79.3 534.2,109.0 536.4,100.1 538.7,100.1 540.9,100.1 543.1,100.1 545.3,100.1 547.6,116.8 549.8,103.5 552.0,103.5 554.2,103.5 556.4,103.5 558.7,103.5 560.9,112.4 563.1,112.4 565.3,112.4 567.6,112.4 569.8,112.4 572.0,93.9 574.2,93.9 576.4,93.9 578.7,93.9 580.9,93.9 583.1,93.9 585.3,93.9 587.6,93.9 589.8,93.9 592.0,93.9 594.2,93.9 596.4,93.9 598.7,93.9 600.9,93.9 603.1,93.9 605.3,93.9 607.6,93.9 609.8,93.9 612.0,93.9 614.2,93.9 616.4,93.9 618.7,93.9 620.9,93.9 623.1,93.9 625.3,93.9 627.6,93.9 629.8,93.9 632.0,93.9 634.2,93.9 636.4,93.9 638.7,93.9 640.9,93.9 643.1,93.9 645.3,93.9 647.6,93.9 649.8,93.9 652.0,93.9 654.2,93.9 656.4,93.9 658.7,93.9 660.9,93.9 663.1,93.9 665.3,93.9 667.6,93.9 669.8,93.9 672.0,93.9 674.2,93.9 676.4,93.9 678.7,93.9 680.9,93.9 683.1,93.9 685.3,93.9 687.6,93.9 689.8,93.9 692.0,93.9 694.2,93.9 696.4,93.9 698.7,93.9 700.9,93.9 703.1,93.9 705.3,93.9 707.6,93.9 709.8,93.9 712.0,93.9 714.2,93.9 716.4,93.9 718.7,93.9 720.9,93.9 723.1,93.9 725.3,93.9 727.6,93.9 729.8,93.9 732.0,93.9 734.2,93.9 736.4,93.9 738.7,93.9 740.9,93.9 743.1,93.9 745.3,93.9 747.6,93.9 749.8,93.9 752.0,93.9"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">53,568</td>
+<td class="num hide-sm">1,674</td><td class="num">89,792</td>
+<td class="num hide-sm">2024-06-18</td><td class="num hide-sm">2023-06-27</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">842</td>
+<td class="num">64%</td><td>Geth 100%</td><td>Lighthouse 100%</td></tr></tbody></table></div>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0245-finoa-consensus-services.html">0245</a> Defines Finoa Consensus Services (node operator)</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0xb8db44e12eacc48f7c2224a248c8990289556fae">0xb8db44e12eacc48f7c2224a248c8990289556fae</a></td><td>node operator</td><td class="hide-sm">first_party</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

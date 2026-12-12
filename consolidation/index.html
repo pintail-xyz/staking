@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-site="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validator consolidation</title>
+<script src="https://cdn.plot.ly/plotly-3.4.0.min.js" charset="utf-8"></script>
+<style>
+  /* colours, type and layout as on the other chart pages (liquidity.html), so the pages match */
+  :root {
+    color-scheme: light;
+    --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --grid: #e6e5e0;
+    --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6;
+    --s1: #2a78d6; --ref: #8a887f; --bar: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37; --grid: #2a2a28;
+      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+      --s1: #3987e5; --ref: #7a7972; --bar: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37; --grid: #2a2a28;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --s1: #3987e5; --ref: #7a7972; --bar: #3987e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding-block: 16px 32px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: var(--accent); }
+  header.top .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+  header.top h1 { font-size: 20px; margin: 0 0 8px; font-weight: 600; }
+  h2 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; }
+  .sites { display: flex; gap: 14px; font-size: 13px; }
+  .sites a { text-decoration: none; }
+  .sites a:hover { text-decoration: underline; }
+  .lede { color: var(--text-secondary); margin: 0 0 12px; max-width: 820px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+  .tile b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--text-secondary); font-size: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 4px 0 8px; font-size: 13px;
+              color: var(--text-secondary); }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; padding: 3px 10px; border: 0; background: var(--surface-1); color: var(--text-secondary);
+                cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-0); }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 6px 4px; }
+  .panel h3 { font-size: 13px; font-weight: 600; margin: 0 8px 2px; }
+  .panel p { font-size: 12px; color: var(--text-muted); margin: 0 8px; }
+  .chart { width: 100%; height: 360px; }
+  .panel.wide { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } }
+  /* no overflow on wide screens, so the header row sticks to the window; narrow ones scroll the table in its own box
+     (both ways), with the header sticking inside it */
+  .board { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+  @media (max-width: 900px) { .board { overflow: auto; max-height: 80vh; } }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums;
+           white-space: nowrap; }
+  th.name, td.name { text-align: left; white-space: normal; min-width: 180px; }
+  /* a collapsed border scrolls away from a stuck cell, so its rule is an inset shadow */
+  thead th { color: var(--text-secondary); font-weight: 500; position: sticky; top: 0; z-index: 1;
+             background: var(--surface-1); border-bottom: 0; box-shadow: inset 0 -1px var(--border); }
+  th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th[aria-sort] { color: var(--text-primary); font-weight: 600; }
+  td.rank { color: var(--text-muted); width: 2.5em; }
+  td.excess { min-width: 150px; }
+  .bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--bar); vertical-align: 0;
+         margin-right: 8px; }
+  tbody.groups td { color: var(--text-secondary); }
+  tbody.groups tr:first-child td { border-top: 2px solid var(--border); }
+  tbody.groups td.name span { display: block; color: var(--text-muted); font-size: 12px; white-space: normal; max-width: 520px; }
+  tfoot td { font-weight: 600; border-top: 2px solid var(--border); border-bottom: 0; }
+  .note { color: var(--text-secondary); font-size: 13px; margin: 12px 0 0; max-width: 820px; }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="title">
+      <h1>Validator consolidation</h1>
+      <nav class="sites" aria-label="Related charts">
+        <a id="ledger-link" href="../supply/">Staking ratio</a>
+        <a id="treemap-link" href="../treemap/">Stake treemap</a>
+        <a id="liquidity-link" href="../liquidity/">Forms of ETH</a>
+      </nav>
+    </div>
+    <p class="lede">Every active validator signs an attestation in every epoch, and the network has to aggregate
+      them all. Since the Pectra upgrade (May 2025) a validator with compounding (0x02) credentials can hold up to
+      2,048 ETH, so the same stake can be carried by far fewer validators, with far fewer signatures to aggregate.
+      This matters more with hash-based post-quantum signatures, which are much larger than today's BLS
+      signatures. This page shows how far stake has been consolidated, and by whom.</p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="controls" role="group" aria-label="Chart options">
+    <span>From <span class="seg"><button type="button" id="r-beacon" aria-pressed="true">Beacon Launch</button><button
+      type="button" id="r-pectra" aria-pressed="false">Pectra</button></span></span>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <h3>Active validators</h3>
+      <p>With the fewest validators that could carry the same stake at 2,048 ETH each.</p>
+      <div id="count" class="chart" role="img" aria-label="Line chart of active validators over time"></div>
+    </div>
+    <div class="panel">
+      <h3>Consolidation efficiency</h3>
+      <p>That minimum as a share of active validators: 100% if every validator held 2,048 ETH.</p>
+      <div id="efficiency" class="chart" role="img" aria-label="Line chart of consolidation efficiency over time"></div>
+    </div>
+    <div class="panel wide">
+      <h3>Consolidation churn used</h3>
+      <p>Each week, the stake consolidated as a share of the most the protocol's consolidation churn limit allowed.
+        At 100% the limit is the bottleneck and requests queue; the hover shows how long the queue was.</p>
+      <div id="churn" class="chart" role="img" aria-label="Bar chart of the weekly share of consolidation churn used"></div>
+    </div>
+  </div>
+
+  <h2>Leaderboard</h2>
+  <div class="controls" role="group" aria-label="Leaderboard options">
+    <span>Organisation that <span class="seg"><button type="button" id="l-allocator" aria-pressed="true">allocates the
+      stake</button><button type="button" id="l-operator" aria-pressed="false">operates it</button></span></span>
+    <span>Sort by <span class="seg"><button type="button" id="s-excess" aria-pressed="true">Excess
+      validators</button><button type="button" id="s-efficiency" aria-pressed="false">Efficiency</button></span></span>
+  </div>
+  <div class="board">
+    <table id="board">
+      <thead><tr><th></th><th class="name">Organisation</th><th>Validators</th><th>Stake (ETH)</th>
+        <th title="The fewest validators that could carry this stake at 2,048 ETH each">Minimum</th>
+        <th id="h-excess" title="Validators beyond the minimum: signatures that consolidation could remove"><button
+          type="button">Excess validators</button></th>
+        <th id="h-efficiency" title="The minimum as a share of validators"><button type="button">Efficiency</button></th>
+        <th title="Share of the stake on validators with compounding (0x02) credentials">0x02 stake</th></tr></thead>
+      <tbody class="rows"></tbody>
+      <tbody class="groups"></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  <p class="note" id="through"></p>
+  <p class="note">Minimum: the stake divided by 2,048 ETH, rounded up. Excess validators: validators beyond that
+    minimum, the signatures that consolidating could remove each epoch. Efficiency: the minimum as a share of
+    validators. Stake is effective balance. Organisations are as in the <a
+    href="../treemap/">stake treemap</a> and its dataset: the allocator is the organisation the stake was handed to,
+    which decides how it is run; the operator runs the validators. Organisations with less than 2,048 ETH are shown
+    together, as one validator is their minimum. Stake with no organisation is shown in the rows below the ranking,
+    each with how its minimum is counted.</p>
+</main>
+<script>
+if (document.documentElement.dataset.site !== "static") {
+  const host = `${location.protocol}//${location.hostname}`;
+  document.getElementById("ledger-link").href = `${host}:8350/`;
+  document.getElementById("treemap-link").href = `${host}:8352/`;
+  document.getElementById("liquidity-link").href = `${host}:8354/`;
+}
+const ENTITY_PAGES = "../treemap/data/dataset/entities/";
+
+const state = { from: "beacon", lens: "allocator", sort: "excess", desc: { excess: true, efficiency: true } };
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const pct = (x) => (x === 0 ? "0%" : `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+let data, net;
+
+const PECTRA = "2025-05-07";
+const EVENTS = [{ id: "pectra", date: PECTRA, label: "Pectra" }];
+const FROM = { beacon: () => net.times[0], pectra: () => "2025-04-01" };
+
+function series() {
+  const cap = data.max_effective_balance_eth;
+  const minimum = net.eth.map((e) => Math.max(1, Math.ceil(e / cap)));
+  return { minimum, efficiency: minimum.map((m, i) => (net.validators[i] ? (100 * m) / net.validators[i] : null)) };
+}
+
+function layout(yTitle, extra = {}) {
+  const ink = css("--text-secondary");
+  const events = EVENTS.filter((e) => e.date > FROM[state.from]());
+  return {
+    shapes: events.map((e) => ({ type: "line", xref: "x", yref: "paper", x0: e.date, x1: e.date, y0: 0, y1: 1,
+                                 line: { color: css("--text-muted"), width: 1, dash: "dash" }, layer: "below" })),
+    annotations: events.map((e) => ({ xref: "x", yref: "paper", x: e.date, y: 1, yanchor: "bottom", showarrow: false,
+                                      text: e.label, font: { color: css("--text-muted"), size: 11 } })),
+    paper_bgcolor: css("--surface-1"), plot_bgcolor: css("--surface-1"), font: { color: ink, size: 12 },
+    margin: { l: 64, r: 16, t: 24, b: 36 }, hovermode: "x unified", showlegend: false,
+    hoverlabel: { bgcolor: css("--surface-1"), bordercolor: css("--border"), font: { color: css("--text-primary") } },
+    xaxis: { type: "date", hoverformat: "%Y-%m-%d", gridcolor: css("--grid"), linecolor: css("--border"),
+             range: [FROM[state.from](), net.times.at(-1)] },
+    yaxis: { gridcolor: css("--grid"), zeroline: false, rangemode: "tozero", fixedrange: true,
+             title: { text: yTitle, standoff: 10 }, ...extra },
+  };
+}
+
+function charts() {
+  const s = series();
+  const config = { responsive: true, displayModeBar: false };
+  const last = net.times.length - 1;
+  // two series of one unit (validators) on one axis: active (the series hue) and the minimum (a neutral reference),
+  // each named at its right end
+  const count = [
+    { x: net.times, y: net.validators, name: "Active validators", type: "scatter", mode: "lines",
+      line: { width: 2, color: css("--s1") }, hovertemplate: "Active: %{y:,}<extra></extra>" },
+    { x: net.times, y: s.minimum, name: "Minimum at 2,048 ETH", type: "scatter", mode: "lines",
+      line: { width: 2, color: css("--ref"), dash: "dot" }, hovertemplate: "Minimum: %{y:,}<extra></extra>" },
+  ];
+  const countLayout = layout("Validators", { tickformat: "~s" });
+  countLayout.annotations.push(
+    ...[[net.validators[last], "Active"], [s.minimum[last], "Minimum"]].map(([y, text]) => ({
+      x: net.times[last], y, xref: "x", yref: "y", xanchor: "right", yanchor: "bottom", showarrow: false, text,
+      font: { color: css("--text-secondary"), size: 11 } })));
+  Plotly.react("count", count, countLayout, config);
+  churn(config);
+  Plotly.react("efficiency", [
+    { x: net.times, y: s.efficiency, name: "Efficiency", type: "scatter", mode: "lines",
+      line: { width: 2, color: css("--s1") }, hovertemplate: "Efficiency: %{y:.2f}%<extra></extra>" },
+  ], layout("", { ticksuffix: "%" }), config);
+}
+
+// weekly share of the consolidation churn used, since Pectra (the week to each frame's date)
+function churn(config) {
+  const days = (e) => (e * 32 * 12) / 86400;
+  const wait = (d) => (d < 1 ? `${Math.max(1, Math.round(d * 24))} h` : `${d.toFixed(1)} days`);
+  const DAY = 86400e3;
+  const idx = net.times.map((_, i) => i).filter((i) => net.churn_capacity_eth?.[i]);
+  if (!idx.length) return;
+  // each bar spans its own period: from the frame before (or Pectra, for the first) to its frame; the last frame is
+  // the latest sample, so the last period is usually shorter than a week
+  const periods = idx.map((i) => {
+    const hi = Date.parse(net.times[i]);
+    const lo = Math.max(Date.parse(net.times[i - 1]), Date.parse(PECTRA));
+    return { lo, hi, days: Math.round((hi - lo) / DAY) };
+  });
+  const x = periods.map((p) => new Date((p.lo + p.hi) / 2).toISOString());
+  const width = periods.map((p) => 0.75 * (p.hi - p.lo));
+  const y = idx.map((i) => (100 * net.churn_used_eth[i]) / net.churn_capacity_eth[i]);
+  const text = idx.map((i, k) => `${periods[k].days === 7 ? "Week" : `${periods[k].days} days`} to ${net.times[i]}<br>`
+    + `${fmt.format(net.churn_used_eth[i])} of ${fmt.format(net.churn_capacity_eth[i])} ETH`
+    // a request waits at least 5 epochs to exit, queue or not
+    + (net.queue_wait_epochs[i] > 5 ? ` · queue at period end ${wait(days(net.queue_wait_epochs[i]))}` : " · no queue"));
+  const lay = layout("", { ticksuffix: "%", range: [0, Math.max(105, ...y)] });
+  lay.xaxis.range = [new Date(periods[0].lo - DAY).toISOString(), new Date(periods.at(-1).hi + DAY).toISOString()];
+  // the period, not a date, heads each hover (in the text), so hover the nearest bar on its own
+  lay.hovermode = "closest";
+  lay.shapes = [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 100, y1: 100,
+                  line: { color: css("--text-muted"), width: 1, dash: "dash" } }];
+  lay.annotations = [{ xref: "paper", x: 0, y: 100, xanchor: "left", yanchor: "bottom", showarrow: false,
+                       text: "Churn limit", font: { color: css("--text-muted"), size: 11 } }];
+  Plotly.react("churn", [{ x, y, width, text, textposition: "none", type: "bar", marker: { color: css("--s1"), cornerradius: 3 },
+                           hovertemplate: "%{text}<br>%{y:.0f}% used<extra></extra>" }], lay, config);
+}
+
+function tiles() {
+  const t = data.total;
+  const items = [
+    [fmt.format(t.validators), "active validators"],
+    [fmt.format(t.minimum), "could carry the same stake at 2,048 ETH each"],
+    [pct(t.minimum / t.validators), "consolidation efficiency"],
+    [pct(t.compounding_eth / t.eth), "of stake on compounding (0x02) validators"],
+  ];
+  $("tiles").innerHTML = items.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+const excess = (r) => r.validators - r.minimum;
+const efficiency = (r) => r.minimum / r.validators;
+
+function cells(r, max) {
+  const w = max ? Math.max(1, Math.round((120 * excess(r)) / max)) : 0;
+  return `<td>${fmt.format(r.validators)}</td><td>${fmt.format(r.eth)}</td><td>${fmt.format(r.minimum)}</td>
+    <td class="excess">${max ? `<span class="bar" style="width:${w}px"></span>` : ""}${fmt.format(excess(r))}</td>
+    <td>${pct(efficiency(r))}</td><td>${pct(r.compounding_eth / r.eth)}</td>`;
+}
+
+function board() {
+  const lens = data.lenses[state.lens];
+  const key = state.sort === "excess" ? excess : efficiency;
+  const sign = state.desc[state.sort] ? -1 : 1;
+  // ties (e.g. equal efficiency) by excess, largest first, then name
+  const rows = [...lens.rows].sort((a, b) => sign * (key(a) - key(b)) || excess(b) - excess(a)
+                                           || a.name.localeCompare(b.name));
+  const max = Math.max(...lens.rows.map(excess));
+  const name = (r) => (r.page ? `<a href="${ENTITY_PAGES}${encodeURIComponent(r.page)}.html">${esc(r.name)}</a>` : esc(r.name));
+  document.querySelector("#board tbody.rows").innerHTML = rows.map((r, i) =>
+    `<tr><td class="rank">${i + 1}</td><td class="name">${name(r)}</td>${cells(r, max)}</tr>`).join("");
+  document.querySelector("#board tbody.groups").innerHTML = lens.groups.map((g) =>
+    `<tr><td></td><td class="name">${esc(g.name)}<span>${esc(g.note)}</span></td>${cells(g, 0)}</tr>`).join("");
+  document.querySelector("#board tfoot").innerHTML =
+    `<tr><td></td><td class="name">All active validators</td>${cells(data.total, 0)}</tr>`;
+  for (const s of ["excess", "efficiency"]) {
+    const h = $(`h-${s}`);
+    if (s === state.sort) h.setAttribute("aria-sort", state.desc[s] ? "descending" : "ascending");
+    else h.removeAttribute("aria-sort");
+    h.querySelector("button").textContent = (s === "excess" ? "Excess validators" : "Efficiency")
+      + (s === state.sort ? (state.desc[s] ? " ↓" : " ↑") : "");
+  }
+}
+
+function pressed(group, on) { for (const [id, v] of group) $(id).setAttribute("aria-pressed", String(v === on)); }
+const LENSES = [["l-allocator", "allocator"], ["l-operator", "operator"]];
+const SORTS = [["s-excess", "excess"], ["s-efficiency", "efficiency"]];
+const RANGES = [["r-beacon", "beacon"], ["r-pectra", "pectra"]];
+for (const [id, v] of LENSES) $(id).onclick = () => { state.lens = v; pressed(LENSES, v); board(); };
+// choosing the sort again (or its column heading) reverses it
+function sortBy(v) {
+  if (state.sort === v) state.desc[v] = !state.desc[v];
+  state.sort = v;
+  pressed(SORTS, v);
+  board();
+}
+for (const [id, v] of SORTS) $(id).onclick = () => sortBy(v);
+$("h-excess").querySelector("button").onclick = () => sortBy("excess");
+$("h-efficiency").querySelector("button").onclick = () => sortBy("efficiency");
+for (const [id, v] of RANGES) $(id).onclick = () => { state.from = v; pressed(RANGES, v); charts(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", charts);
+
+fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+  data = d;
+  net = d.network;
+  $("through").textContent = `Leaderboard as of ${d.through.time.slice(0, 10)} (epoch ${fmt.format(d.through.epoch)}); `
+    + "charts weekly since the beacon chain's launch.";
+  tiles();
+  charts();
+  board();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitstamp: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Bitstamp</h1>
+<p><span class="chip">exchange</span> <span class="mono muted">bitstamp</span></p>
+<p><strong>How much ETH Bitstamp has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 11 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Bitstamp. <span class="muted">Recorded for 90% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 80% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 5.0% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.0% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">36k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">71k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.7" y="234" text-anchor="middle">2022</text><text x="294.2" y="234" text-anchor="middle">2023</text><text x="409.8" y="234" text-anchor="middle">2024</text><text x="527.6" y="234" text-anchor="middle">2025</text><text x="643.1" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.7,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.6,218.0 69.8,218.0 72.0,218.0 74.2,218.0 76.4,218.0 78.7,217.9 80.9,217.8 83.1,217.8 85.3,217.8 87.6,217.7 89.8,217.7 92.0,217.7 94.2,217.7 96.4,216.8 98.7,215.5 100.9,214.7 103.1,211.8 105.3,208.3 107.6,206.2 109.8,203.9 112.0,203.4 114.2,201.2 116.4,197.2 118.7,195.5 120.9,195.3 123.1,194.1 125.3,182.8 127.6,176.1 129.8,172.6 132.0,142.3 134.2,135.8 136.4,135.4 138.7,133.9 140.9,128.9 143.1,126.8 145.3,124.1 147.6,121.6 149.8,117.3 152.0,112.5 154.2,110.5 156.4,109.7 158.7,108.1 160.9,106.5 163.1,105.2 165.3,104.6 167.6,103.7 169.8,103.1 172.0,102.7 174.2,102.0 176.4,101.5 178.7,100.0 180.9,98.5 183.1,97.5 185.3,97.0 187.6,95.3 189.8,93.9 192.0,93.5 194.2,92.6 196.4,92.3 198.7,92.2 200.9,91.9 203.1,90.7 205.3,90.6 207.6,90.1 209.8,88.5 212.0,87.1 214.2,86.6 216.4,86.0 218.7,85.8 220.9,82.8 223.1,71.8 225.3,70.6 227.6,69.6 229.8,68.9 232.0,68.2 234.2,67.9 236.4,67.6 238.7,57.9 240.9,57.7 243.1,57.0 245.3,56.6 247.6,56.5 249.8,55.2 252.0,54.9 254.2,32.6 256.4,32.2 258.7,31.7 260.9,28.2 263.1,26.6 265.3,26.1 267.6,25.5 269.8,25.1 272.0,24.9 274.2,24.6 276.4,24.1 278.7,23.3 280.9,23.0 283.1,22.8 285.3,22.7 287.6,22.6 289.8,22.3 292.0,21.3 294.2,21.0 296.4,20.9 298.7,18.8 300.9,18.3 303.1,18.0 305.3,17.8 307.6,17.1 309.8,16.4 312.0,16.2 314.2,15.9 316.4,15.4 318.7,15.2 320.9,15.1 323.1,14.7 325.3,13.4 327.6,12.3 329.8,11.7 332.0,11.5 334.2,10.3 336.4,10.2 338.7,10.1 340.9,10.0 343.1,10.0 345.3,53.9 347.6,55.3 349.8,57.2 352.0,58.8 354.2,58.8 356.4,58.9 358.7,58.7 360.9,58.5 363.1,58.4 365.3,37.7 367.6,37.1 369.8,36.2 372.0,50.4 374.2,49.8 376.4,48.7 378.7,47.9 380.9,78.1 383.1,79.2 385.3,78.6 387.6,76.0 389.8,75.5 392.0,74.7 394.2,75.7 396.4,75.1 398.7,74.3 400.9,73.9 403.1,72.0 405.3,71.3 407.6,70.8 409.8,69.7 412.0,68.5 414.2,68.8 416.4,66.2 418.7,65.5 420.9,65.0 423.1,64.2 425.3,63.4 427.6,61.2 429.8,63.9 432.0,66.1 434.2,66.9 436.4,67.2 438.7,67.9 440.9,68.7 443.1,70.5 445.3,70.6 447.6,70.4 449.8,69.6 452.0,69.1 454.2,69.2 456.4,69.1 458.7,69.1 460.9,67.6 463.1,67.6 465.3,66.5 467.6,64.3 469.8,65.0 472.0,64.0 474.2,64.0 476.4,64.0 478.7,63.9 480.9,63.9 483.1,63.6 485.3,63.1 487.6,61.4 489.8,61.0 492.0,58.6 494.2,58.5 496.4,58.1 498.7,53.9 500.9,53.6 503.1,53.0 505.3,52.8 507.6,53.2 509.8,54.5 512.0,55.0 514.2,56.5 516.4,56.9 518.7,57.9 520.9,59.9 523.1,60.1 525.3,30.7 527.6,30.6 529.8,30.6 532.0,29.4 534.2,31.5 536.4,31.0 538.7,30.4 540.9,30.5 543.1,30.7 545.3,35.1 547.6,34.6 549.8,33.7 552.0,33.3 554.2,33.5 556.4,33.0 558.7,33.6 560.9,32.1 563.1,32.5 565.3,32.6 567.6,32.9 569.8,33.2 572.0,30.7 574.2,31.9 576.4,33.5 578.7,33.7 580.9,34.2 583.1,34.3 585.3,33.6 587.6,33.3 589.8,33.3 592.0,32.4 594.2,30.5 596.4,33.4 598.7,34.1 600.9,37.8 603.1,40.2 605.3,40.9 607.6,41.0 609.8,42.5 612.0,40.8 614.2,40.6 616.4,40.6 618.7,40.6 620.9,40.6 623.1,41.2 625.3,34.9 627.6,34.0 629.8,34.5 632.0,34.7 634.2,34.6 636.4,33.0 638.7,33.3 640.9,29.5 643.1,83.6 645.3,83.2 647.6,82.7 649.8,83.0 652.0,82.8 654.2,83.0 656.4,83.5 658.7,83.6 660.9,83.7 663.1,83.3 665.3,87.4 667.6,87.4 669.8,87.1 672.0,87.1 674.2,85.7 676.4,84.1 678.7,83.8 680.9,82.2 683.1,81.8 685.3,82.2 687.6,81.6 689.8,77.3 692.0,76.2 694.2,76.2 696.4,75.8 698.7,75.9 700.9,76.4 703.1,76.1 705.3,76.6 707.6,76.4 709.8,76.0 712.0,76.1 714.2,75.9 716.4,75.9 718.7,74.8 720.9,73.4 723.1,73.6 725.3,73.7 727.6,73.7 729.8,74.7 732.0,74.9 734.2,73.5 736.4,73.5 738.7,73.8 740.9,74.4 743.1,74.3 745.3,72.8 747.6,71.1 749.8,69.5 752.0,69.3"><title>Allocator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">50,752</td>
+<td class="num hide-sm">1,586</td><td class="num">71,008</td>
+<td class="num hide-sm">2023-05-30</td><td class="num hide-sm">2021-02-23</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">722</td>
+<td class="num">76%</td><td>Geth 100%</td><td>Teku 35%, Prysm 35%, Lodestar 30%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Bitstamp › Bitstamp staking › 2 named withdrawal addresses (from Feb 2021)</td><td class="num">50,752</td><td class="num hide-sm">71,008</td></tr></tbody></table></div>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0185-bitstamp.html">0185</a> Defines Bitstamp (exchange)</li><li><a href="../decisions/0186-bitstamp-staking-name.html">0186</a> Defines Bitstamp staking (custodial staking)</li><li><a href="../decisions/0187-bitstamp-staking.html">0187</a> Bitstamp&#x27;s ETH staking: two BitGo multisig wallets whose deposits were made, and whose gas was paid, by keys that Bitstamp&#x27;s own wallet operator funded.</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x88a4df73aac310484c60c4c0ac4904cab938c20b">0x88a4df73aac310484c60c4c0ac4904cab938c20b</a></td><td>withdrawal address</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0xf666814c2ae92ca0e06667f80dac1eb8a97e48ae">0xf666814c2ae92ca0e06667f80dac1eb8a97e48ae</a></td><td>withdrawal address</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>
