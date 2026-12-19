@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParaFi Technologies: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>ParaFi Technologies</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">parafi-technologies</span></p>
+<p><strong>How much ETH ParaFi Technologies has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under ParaFi Technologies. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">158k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">316k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><line class="event" x1="382.1" x2="382.1" y1="10" y2="218"/><text class="event-n" x="385.1" y="20">1</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,218.0 362.1,218.0 364.3,218.0 366.6,218.0 368.8,218.0 371.0,218.0 373.2,218.0 375.4,218.0 377.6,218.0 379.8,218.0 382.1,218.0 384.3,216.5 386.5,215.9 388.7,215.9 390.9,196.3 393.1,194.9 395.4,184.5 397.6,178.2 399.8,148.6 402.0,148.6 404.2,148.6 406.4,148.6 408.6,120.2 410.9,114.9 413.1,97.2 415.3,93.2 417.5,83.6 419.7,70.0 421.9,55.0 424.2,30.6 426.4,30.6 428.6,29.0 430.8,28.8 433.0,28.8 435.2,28.8 437.4,29.7 439.7,32.3 441.9,34.1 444.1,34.1 446.3,34.3 448.5,34.5 450.7,35.0 452.9,35.0 455.2,34.8 457.4,34.8 459.6,34.8 461.8,34.8 464.0,34.8 466.2,34.8 468.5,34.8 470.7,35.0 472.9,35.0 475.1,35.6 477.3,36.6 479.5,37.0 481.7,37.0 484.0,38.4 486.2,38.4 488.4,39.3 490.6,39.8 492.8,39.8 495.0,40.0 497.3,42.0 499.5,41.5 501.7,42.6 503.9,42.6 506.1,42.5 508.3,42.5 510.5,43.0 512.8,43.0 515.0,42.5 517.2,42.9 519.4,45.1 521.6,46.0 523.8,46.6 526.1,47.0 528.3,47.3 530.5,48.3 532.7,49.4 534.9,50.1 537.1,51.6 539.3,51.7 541.6,52.4 543.8,53.0 546.0,53.4 548.2,54.3 550.4,54.3 552.6,54.3 554.8,55.0 557.1,56.0 559.3,56.5 561.5,57.5 563.7,58.5 565.9,58.6 568.1,60.9 570.4,61.4 572.6,61.8 574.8,61.8 577.0,62.2 579.2,62.5 581.4,61.6 583.6,61.7 585.9,62.2 588.1,63.8 590.3,65.9 592.5,66.3 594.7,66.9 596.9,68.2 599.2,68.4 601.4,69.3 603.6,70.1 605.8,70.7 608.0,71.1 610.2,70.9 612.4,70.7 614.7,70.6 616.9,70.6 619.1,70.6 621.3,70.5 623.5,70.4 625.7,70.3 627.9,70.2 630.2,70.2 632.4,69.8 634.6,69.7 636.8,69.3 639.0,69.1 641.2,68.6 643.5,68.4 645.7,67.6 647.9,67.2 650.1,66.2 652.3,67.0 654.5,67.0 656.7,68.2 659.0,69.8 661.2,66.5 663.4,64.1 665.6,62.1 667.8,61.0 670.0,60.0 672.3,60.7 674.5,60.9 676.7,62.2 678.9,67.6 681.1,61.1 683.3,61.3 685.5,60.1 687.8,34.5 690.0,31.8 692.2,31.8 694.4,31.8 696.6,35.0 698.8,35.2 701.1,35.3 703.3,33.9 705.5,33.2 707.7,30.9 709.9,30.5 712.1,28.7 714.3,26.5 716.6,24.7 718.8,21.5 721.0,20.5 723.2,18.9 725.4,16.9 727.6,15.5 729.8,15.2 732.1,13.7 734.3,13.6 736.5,13.1 738.7,13.0 740.9,15.6 743.1,12.6 745.4,11.4 747.6,10.1 749.8,10.0 752.0,11.3"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">314,360</td>
+<td class="num hide-sm">7,328</td><td class="num">316,324</td>
+<td class="num hide-sm">2026-12-15</td><td class="num hide-sm">2023-10-17</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 6 October 2023: Added to Lido's registry as operator 1/37, named "ParaFi Technologies LLC" (<a href="https://etherscan.io/tx/0xcd406d8439cf7b635ede687ea4fbe6d3e3a7d33e1a16c78ca5ba304ac06cb415">transaction</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">3,718</td>
+<td class="num">78%</td><td>Nethermind 100%</td><td>Teku 100%</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>ParaFi Technologies LLC <span class="mono muted">lido/1/37</span></li><li>ParaFi Technologies - PTO <span class="mono muted">lido/4/25</span></li><li>ParaFi Technologies <span class="mono muted">lido/group/4.19</span></li><li>ParaFi Technologies <span class="mono muted">liquid-collective/operator/5</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0266-parafi-technologies.html">0266</a> Defines ParaFi Technologies (node operator)</li><li><a href="../decisions/0296-parafi-technologies-lido-operators.html">0296</a> Lido&#x27;s operator group 4.19 (&quot;ParaFi Technologies&quot;) and the operators it lists are run by ParaFi Technologies.</li><li><a href="../decisions/0357-parafi-technologies-liquid-collective-operator.html">0357</a> Liquid Collective operator 5 (&quot;ParaFi Technologies&quot;) is run by ParaFi Technologies.</li></ul>
+</main>
+</body>
+</html>

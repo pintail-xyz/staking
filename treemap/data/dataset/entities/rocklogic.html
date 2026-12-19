@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RockLogic: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>RockLogic</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">rocklogic</span></p>
+<p><strong>How much ETH RockLogic has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under RockLogic. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">149k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">299k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><line class="event" x1="233.6" x2="233.6" y1="10" y2="218"/><text class="event-n" x="236.6" y="20">1</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,217.4 238.1,217.0 240.3,217.0 242.5,216.2 244.7,215.9 246.9,215.9 249.2,215.3 251.4,214.9 253.6,214.2 255.8,213.6 258.0,213.3 260.2,212.3 262.4,206.9 264.7,206.9 266.9,202.3 269.1,200.9 271.3,197.0 273.5,180.8 275.7,170.2 277.9,167.9 280.2,164.8 282.4,163.4 284.6,162.3 286.8,161.4 289.0,160.6 291.2,160.6 293.5,160.6 295.7,160.6 297.9,160.6 300.1,160.6 302.3,156.3 304.5,155.7 306.7,152.1 309.0,147.0 311.2,133.8 313.4,128.8 315.6,117.2 317.8,112.8 320.0,109.2 322.3,106.1 324.5,104.1 326.7,100.5 328.9,94.0 331.1,88.9 333.3,88.9 335.5,88.9 337.8,88.9 340.0,88.9 342.2,88.9 344.4,88.9 346.6,88.9 348.8,88.9 351.1,88.9 353.3,88.9 355.5,88.9 357.7,88.9 359.9,88.9 362.1,88.9 364.3,88.9 366.6,88.9 368.8,88.9 371.0,88.9 373.2,88.9 375.4,88.9 377.6,88.9 379.8,88.9 382.1,88.9 384.3,88.9 386.5,88.9 388.7,88.9 390.9,88.9 393.1,88.9 395.4,88.9 397.6,71.7 399.8,47.3 402.0,27.2 404.2,27.2 406.4,27.2 408.6,27.2 410.9,27.2 413.1,27.2 415.3,27.2 417.5,27.2 419.7,27.2 421.9,27.2 424.2,19.5 426.4,19.5 428.6,17.8 430.8,17.6 433.0,17.6 435.2,17.6 437.4,18.5 439.7,21.2 441.9,23.2 444.1,23.2 446.3,23.4 448.5,23.6 450.7,24.1 452.9,24.1 455.2,20.6 457.4,19.6 459.6,20.5 461.8,21.7 464.0,21.7 466.2,23.5 468.5,23.7 470.7,24.1 472.9,24.1 475.1,24.7 477.3,25.9 479.5,26.3 481.7,26.7 484.0,27.8 486.2,27.8 488.4,28.7 490.6,29.2 492.8,29.2 495.0,29.4 497.3,31.7 499.5,31.0 501.7,32.2 503.9,32.2 506.1,32.1 508.3,32.0 510.5,32.5 512.8,32.5 515.0,32.1 517.2,32.5 519.4,34.8 521.6,35.8 523.8,36.4 526.1,36.8 528.3,37.1 530.5,38.2 532.7,39.3 534.9,40.2 537.1,41.7 539.3,41.8 541.6,42.5 543.8,43.3 546.0,43.6 548.2,44.5 550.4,44.5 552.6,44.6 554.8,45.3 557.1,46.4 559.3,46.9 561.5,48.0 563.7,49.0 565.9,49.5 568.1,51.6 570.4,52.1 572.6,52.5 574.8,52.5 577.0,52.9 579.2,53.3 581.4,52.3 583.6,52.5 585.9,53.0 588.1,55.1 590.3,57.1 592.5,57.4 594.7,58.1 596.9,59.6 599.2,60.6 601.4,61.6 603.6,62.4 605.8,63.2 608.0,64.0 610.2,64.0 612.4,64.0 614.7,64.0 616.9,64.0 619.1,64.0 621.3,64.0 623.5,64.0 625.7,64.0 627.9,64.0 630.2,64.0 632.4,64.0 634.6,64.0 636.8,63.6 639.0,63.4 641.2,63.2 643.5,62.9 645.7,62.1 647.9,61.8 650.1,60.7 652.3,61.8 654.5,61.8 656.7,62.6 659.0,64.8 661.2,61.3 663.4,58.9 665.6,56.8 667.8,55.5 670.0,54.5 672.3,55.4 674.5,55.8 676.7,57.4 678.9,63.2 681.1,63.7 683.3,64.0 685.5,62.7 687.8,60.8 690.0,61.0 692.2,61.0 694.4,61.0 696.6,61.0 698.8,61.3 701.1,61.4 703.3,60.1 705.5,59.3 707.7,56.8 709.9,56.3 712.1,54.5 714.3,52.1 716.6,50.2 718.8,47.0 721.0,45.9 723.2,56.9 725.4,45.9 727.6,42.4 729.8,42.1 732.1,40.4 734.3,19.4 736.5,16.5 738.7,10.0 740.9,13.4 743.1,25.8 745.4,29.7 747.6,31.6 749.8,31.8 752.0,33.0"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">265,499</td>
+<td class="num hide-sm">136</td><td class="num">298,571</td>
+<td class="num hide-sm">2026-11-10</td><td class="num hide-sm">2022-07-05</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 24 June 2022: Added to Lido's registry as operator 1/22, named "RockLogic GmbH" (<a href="https://etherscan.io/tx/0xd08aa7c37faf58cea71921c1935c4092cfc750a29d222a86149bf8c0a62cf851">transaction</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">3,224</td>
+<td class="num">22%</td><td>Besu 78%, Nethermind 11%, Geth 9%, Reth 3%</td><td>Prysm 71%, Lodestar 20%, Lighthouse 9%</td></tr></tbody></table></div><h2>Slashings</h2><p class="muted">11 validators slashed while it held a role in them
+(dated by the first sampled state showing the slashing).</p><div class="table-wrap"><table><thead><tr><th>Validator</th>
+<th>Slashed (first seen)</th><th>Its role then</th></tr></thead><tbody><tr><td><a href="https://beaconcha.in/validator/458038">458,038</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/458237">458,237</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/458562">458,562</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/458566">458,566</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459093">459,093</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459098">459,098</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459103">459,103</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459140">459,140</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459225">459,225</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459803">459,803</a></td><td>2023-04-14</td><td>Operator</td></tr><tr><td><a href="https://beaconcha.in/validator/459890">459,890</a></td><td>2023-04-14</td><td>Operator</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>RockLogic GmbH <span class="mono muted">lido/1/22</span></li><li>RockLogic GmbH - PTO <span class="mono muted">lido/4/1</span></li><li>RockLogic GmbH - DO <span class="mono muted">lido/4/21</span></li><li>RockLogic GmbH - IODC+ <span class="mono muted">lido/4/22</span></li><li>RockLogic GmbH <span class="mono muted">lido/group/4.17</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0264-rocklogic.html">0264</a> Defines RockLogic (node operator)</li><li><a href="../decisions/0299-rocklogic-lido-operators.html">0299</a> Lido&#x27;s operator group 4.17 (&quot;RockLogic GmbH&quot;) and the operators it lists are run by RockLogic.</li></ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allnodes hosted CSM operators: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Allnodes hosted CSM operators</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">allnodes-hosted-csm</span></p>
+<p>Owned by <a href="allnodes.html">Allnodes</a> since 2025-01-18 (<a href="../decisions/0350-allnodes-hosted-csm-owned-by-allnodes.html">decision</a>). From that date its stake also counts towards Allnodes's, shown on <a href="allnodes.html">Allnodes's page</a> with its subsidiaries; the figures below are its own.</p>
+<p><strong>How much ETH Allnodes hosted CSM operators has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Allnodes hosted CSM operators. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">27k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">54k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><line class="event" x1="530.5" x2="530.5" y1="10" y2="218"/><text class="event-n" x="533.5" y="20">1</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,218.0 362.1,218.0 364.3,218.0 366.6,218.0 368.8,218.0 371.0,218.0 373.2,218.0 375.4,218.0 377.6,218.0 379.8,218.0 382.1,218.0 384.3,218.0 386.5,218.0 388.7,218.0 390.9,218.0 393.1,218.0 395.4,218.0 397.6,218.0 399.8,218.0 402.0,218.0 404.2,218.0 406.4,218.0 408.6,218.0 410.9,218.0 413.1,218.0 415.3,218.0 417.5,218.0 419.7,218.0 421.9,218.0 424.2,218.0 426.4,218.0 428.6,218.0 430.8,218.0 433.0,218.0 435.2,218.0 437.4,218.0 439.7,218.0 441.9,218.0 444.1,218.0 446.3,218.0 448.5,218.0 450.7,218.0 452.9,218.0 455.2,218.0 457.4,218.0 459.6,218.0 461.8,218.0 464.0,218.0 466.2,218.0 468.5,218.0 470.7,218.0 472.9,218.0 475.1,218.0 477.3,218.0 479.5,218.0 481.7,218.0 484.0,218.0 486.2,218.0 488.4,218.0 490.6,218.0 492.8,218.0 495.0,218.0 497.3,218.0 499.5,218.0 501.7,218.0 503.9,218.0 506.1,218.0 508.3,218.0 510.5,218.0 512.8,218.0 515.0,218.0 517.2,218.0 519.4,218.0 521.6,218.0 523.8,218.0 526.1,218.0 528.3,218.0 530.5,218.0 532.7,218.0 534.9,218.0 537.1,218.0 539.3,216.0 541.6,216.0 543.8,216.0 546.0,216.0 548.2,216.0 550.4,216.0 552.6,216.0 554.8,216.0 557.1,216.0 559.3,216.0 561.5,216.0 563.7,216.0 565.9,216.0 568.1,216.0 570.4,216.0 572.6,216.0 574.8,216.0 577.0,216.0 579.2,216.0 581.4,216.0 583.6,216.0 585.9,216.0 588.1,216.0 590.3,216.0 592.5,216.0 594.7,216.0 596.9,216.0 599.2,216.0 601.4,216.0 603.6,216.0 605.8,216.0 608.0,216.0 610.2,216.0 612.4,204.9 614.7,204.9 616.9,204.9 619.1,204.9 621.3,204.4 623.5,204.0 625.7,166.8 627.9,166.8 630.2,146.2 632.4,146.2 634.6,145.7 636.8,60.3 639.0,60.0 641.2,60.1 643.5,58.6 645.7,58.3 647.9,58.3 650.1,58.3 652.3,57.9 654.5,57.9 656.7,57.9 659.0,57.8 661.2,57.1 663.4,57.1 665.6,57.1 667.8,56.9 670.0,56.5 672.3,53.7 674.5,53.7 676.7,53.7 678.9,53.7 681.1,53.3 683.3,50.6 685.5,35.4 687.8,33.0 690.0,33.0 692.2,33.0 694.4,33.0 696.6,33.0 698.8,33.0 701.1,33.0 703.3,29.2 705.5,19.9 707.7,19.3 709.9,19.3 712.1,17.6 714.3,17.4 716.6,14.8 718.8,14.7 721.0,14.7 723.2,14.7 725.4,14.3 727.6,12.8 729.8,12.8 732.1,12.7 734.3,12.7 736.5,10.2 738.7,10.0 740.9,10.0 743.1,10.0 745.4,10.0 747.6,10.0 749.8,10.0 752.0,10.0"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">54,208</td>
+<td class="num hide-sm">1,694</td><td class="num">54,208</td>
+<td class="num hide-sm">2026-11-10</td><td class="num hide-sm">2025-02-18</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 18 January 2025: Owned by <a href="allnodes.html">Allnodes</a> from this date (<a href="../decisions/0350-allnodes-hosted-csm-owned-by-allnodes.html">decision</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">744</td>
+<td class="num">3%</td><td>Nethermind 100%</td><td>Lighthouse 100%</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>operator 309 (manager 0x9113fd7db15a824eafdd7286c7ebe7c0f47c24b1) <span class="mono muted">lido/3/309</span></li><li>operator 311 (manager 0x1b9a814a7dc3b1272527908baea9097818450414) <span class="mono muted">lido/3/311</span></li><li>operator 317 (manager 0xf122eba5ea71dfa018ba2c55dad05d2aabc09d2e) <span class="mono muted">lido/3/317</span></li><li>operator 324 (manager 0xb89f75448114b5a13bc744630786460ab12a15bf) <span class="mono muted">lido/3/324</span></li><li>operator 358 (manager 0x16aee32276a25f7bc666793d83b4204121d7b10e) <span class="mono muted">lido/3/358</span></li><li>operator 364 (manager 0x6eb91ca957091d0ef35788f30faeadda4d120efb) <span class="mono muted">lido/3/364</span></li><li>operator 383 (manager 0x6cfa4a52a6718a0b721f5816bef04f9c3ce36c45) <span class="mono muted">lido/3/383</span></li><li>operator 391 (manager 0x881b59875c1a7495983203afd8e5e42734d73f0a) <span class="mono muted">lido/3/391</span></li><li>operator 397 (manager 0xb07ffa5bda695e6214a4e7d95b32a942b1d16c65) <span class="mono muted">lido/3/397</span></li><li>operator 399 (manager 0x82f0b194d9e0c4852fe89377406440585f3dc410) <span class="mono muted">lido/3/399</span></li><li>operator 414 (manager 0x474d71e8727ac1dcf52d79475ffa61b832afad1f) <span class="mono muted">lido/3/414</span></li><li>operator 419 (manager 0x3006bf36e00d67cb6d09d25891d62a39091cf30a) <span class="mono muted">lido/3/419</span></li><li>operator 423 (manager 0x8ea9e4203a422cb12e9f88d803297896588c07a7) <span class="mono muted">lido/3/423</span></li><li>operator 439 (manager 0xebc9b421e78242b98bd9fa26ac1abd5c365d7013) <span class="mono muted">lido/3/439</span></li><li>operator 453 (manager 0x3e54e7d3d7fcf2649aed858ab187d97cbd3a87bc) <span class="mono muted">lido/3/453</span></li><li>operator 456 (manager 0x0842aa047392e81989f1a93ea50cfc422b7db248) <span class="mono muted">lido/3/456</span></li><li>operator 460 (manager 0x57d494b5210c825a14491bdd9006ee96f7805ad1) <span class="mono muted">lido/3/460</span></li><li>operator 474 (manager 0xa0c3fdd39a47dac265a4b0603e6716f2dfbed7b5) <span class="mono muted">lido/3/474</span></li><li>operator 475 (manager 0xfe49e6da542ab0b03f0b4501f949962aafaaa457) <span class="mono muted">lido/3/475</span></li><li>operator 497 (manager 0xad86e922d7f5b5e35732b36f3f8cd7702e9f9072) <span class="mono muted">lido/3/497</span></li><li>operator 502 (manager 0x8fc7dcf9486df1c2a92ce12fe7840f4c2b015f23) <span class="mono muted">lido/3/502</span></li><li>operator 503 (manager 0x8fc7dcf9486df1c2a92ce12fe7840f4c2b015f23) <span class="mono muted">lido/3/503</span></li><li>operator 505 (manager 0x9ebbca474151248770f68844dde2eae848a87ad0) <span class="mono muted">lido/3/505</span></li><li>operator 506 (manager 0xa1676a16b0ea0307ba8a1ae701670eb8dc99e99f) <span class="mono muted">lido/3/506</span></li><li>operator 508 (manager 0x74d2b85e97cc167551aabfbeb1325401b4ee4268) <span class="mono muted">lido/3/508</span></li><li>operator 513 (manager 0x090e73c7d0abbba3e6f559c3be61df160fc7481f) <span class="mono muted">lido/3/513</span></li><li>operator 532 (manager 0x481d03ac235f4df4f880a9a169d8ac7a28f7925b) <span class="mono muted">lido/3/532</span></li><li>operator 551 (manager 0x7b8b995e0b30afd23510825d162e7143daf7a292) <span class="mono muted">lido/3/551</span></li><li>operator 555 (manager 0x30ef117c251f7b1bc8d50c532ae7782f9243109e) <span class="mono muted">lido/3/555</span></li><li>operator 561 (manager 0x00ec472d818f2d344cbdab271ba1ce96ca62bf05) <span class="mono muted">lido/3/561</span></li><li>operator 562 (manager 0x6aba56143f1c2c45cab95e221f797e4f25a3356c) <span class="mono muted">lido/3/562</span></li><li>operator 563 (manager 0x67aadb7adf448b62b272e37844ce6dad2828dcff) <span class="mono muted">lido/3/563</span></li><li>operator 567 (manager 0x8fe3aae4dd3b377726b0b3922a425a473bbb5031) <span class="mono muted">lido/3/567</span></li><li>operator 569 (manager 0x8eb89fd9354365c0ff7073df84e974ee12138849) <span class="mono muted">lido/3/569</span></li><li>operator 573 (manager 0xd66e36af38172df5a9565428e9faa0a318858616) <span class="mono muted">lido/3/573</span></li><li>operator 579 (manager 0xd66e36af38172df5a9565428e9faa0a318858616) <span class="mono muted">lido/3/579</span></li><li>operator 600 (manager 0xce7d343b7abaf374403b0cbd40097476d6803d52) <span class="mono muted">lido/3/600</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0349-allnodes-hosted-csm.html">0349</a> Defines Allnodes hosted CSM operators (node operator)</li><li><a href="../decisions/0350-allnodes-hosted-csm-owned-by-allnodes.html">0350</a> Allnodes&#x27; hosting of Lido CSM operators&#x27; validators is an Allnodes service.</li><li><a href="../decisions/0351-allnodes-hosted-lido-csm-operators.html">0351</a> 37 Lido Community Staking Module operators are run by Allnodes&#x27; hosting service: their validators sign their blocks &quot;Lido CSM ⚡️Allnodes&quot;.</li></ul>
+</main>
+</body>
+</html>

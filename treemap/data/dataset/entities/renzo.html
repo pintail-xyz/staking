@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renzo: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Renzo</h1>
+<p><span class="chip">liquid restaking protocol</span> <span class="mono muted">renzo</span></p>
+<p><strong>How much ETH Renzo has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Renzo. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">515k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">1.0M</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,218.0 362.1,218.0 364.3,218.0 366.6,218.0 368.8,218.0 371.0,218.0 373.2,218.0 375.4,218.0 377.6,218.0 379.8,218.0 382.1,218.0 384.3,218.0 386.5,218.0 388.7,218.0 390.9,218.0 393.1,218.0 395.4,218.0 397.6,218.0 399.8,218.0 402.0,218.0 404.2,217.9 406.4,217.5 408.6,217.1 410.9,216.2 413.1,215.2 415.3,207.6 417.5,204.6 419.7,201.8 421.9,197.6 424.2,195.5 426.4,185.0 428.6,175.2 430.8,171.0 433.0,163.2 435.2,148.1 437.4,122.9 439.7,93.8 441.9,63.2 444.1,37.4 446.3,18.3 448.5,11.3 450.7,10.7 452.9,10.4 455.2,10.1 457.4,10.0 459.6,23.3 461.8,47.0 464.0,88.6 466.2,115.2 468.5,157.7 470.7,163.6 472.9,135.1 475.1,118.8 477.3,131.7 479.5,138.5 481.7,145.5 484.0,148.8 486.2,150.7 488.4,157.8 490.6,158.4 492.8,158.5 495.0,158.5 497.3,161.8 499.5,165.5 501.7,167.3 503.9,163.2 506.1,162.1 508.3,162.2 510.5,167.4 512.8,167.5 515.0,170.2 517.2,170.9 519.4,171.7 521.6,172.9 523.8,174.8 526.1,175.5 528.3,176.1 530.5,176.2 532.7,176.7 534.9,176.5 537.1,177.4 539.3,179.2 541.6,179.0 543.8,180.1 546.0,180.9 548.2,182.8 550.4,182.8 552.6,184.2 554.8,184.7 557.1,185.9 559.3,186.1 561.5,185.5 563.7,186.1 565.9,186.1 568.1,186.1 570.4,183.2 572.6,183.2 574.8,183.2 577.0,183.1 579.2,183.0 581.4,182.7 583.6,182.4 585.9,182.4 588.1,182.4 590.3,182.4 592.5,182.4 594.7,182.4 596.9,182.4 599.2,182.4 601.4,182.4 603.6,182.4 605.8,182.4 608.0,182.4 610.2,182.4 612.4,181.6 614.7,181.5 616.9,181.3 619.1,181.3 621.3,180.8 623.5,181.1 625.7,179.1 627.9,179.1 630.2,178.8 632.4,178.8 634.6,178.8 636.8,178.8 639.0,177.2 641.2,176.8 643.5,176.8 645.7,179.0 647.9,179.0 650.1,179.0 652.3,179.0 654.5,181.3 656.7,181.3 659.0,181.3 661.2,181.3 663.4,181.3 665.6,180.6 667.8,180.6 670.0,180.6 672.3,180.6 674.5,189.0 676.7,198.0 678.9,203.5 681.1,204.9 683.3,204.9 685.5,204.9 687.8,205.2 690.0,208.7 692.2,208.8 694.4,208.8 696.6,208.8 698.8,208.8 701.1,208.8 703.3,208.8 705.5,209.1 707.7,209.1 709.9,209.1 712.1,209.1 714.3,209.1 716.6,209.1 718.8,209.1 721.0,209.9 723.2,209.9 725.4,209.9 727.6,210.0 729.8,210.0 732.1,210.0 734.3,218.0 736.5,218.0 738.7,218.0 740.9,218.0 743.1,218.0 745.4,218.0 747.6,218.0 749.8,218.0 752.0,218.0"><title>Allocator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">0</td>
+<td class="num hide-sm">0</td><td class="num">1,030,272</td>
+<td class="num hide-sm">2024-06-04</td><td class="num hide-sm">2023-12-12</td>
+<td class="num hide-sm">2026-10-20</td></tr></tbody></table></div>
+
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Renzo › Renzo restaking (ezETH) › Withdraws to 0xd401…1513</td><td class="num">0</td><td class="num hide-sm">269,088</td></tr><tr><td>Renzo › Renzo restaking (ezETH) › Withdraws to 0x2641…6561</td><td class="num">0</td><td class="num hide-sm">268,064</td></tr><tr><td>Renzo › Renzo restaking (ezETH) › Withdraws to 0x093f…d3e5</td><td class="num">0</td><td class="num hide-sm">266,496</td></tr><tr><td>Renzo › Renzo restaking (ezETH) › Withdraws to 0x35cb…f524</td><td class="num">0</td><td class="num hide-sm">155,712</td></tr><tr><td>Renzo › Renzo restaking (ezETH) › Withdraws to 0xdd02…7af5</td><td class="num">0</td><td class="num hide-sm">78,112</td></tr></tbody></table></div>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x91625601e2bbbeb7171c40c79fadbcfbff6a1982">0x91625601e2bbbeb7171c40c79fadbcfbff6a1982</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

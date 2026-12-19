@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashKey Cloud: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>HashKey Cloud</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">hashkey-cloud</span></p>
+<p><strong>How much ETH HashKey Cloud has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under HashKey Cloud. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">239k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">477k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><line class="event" x1="182.7" x2="182.7" y1="10" y2="218"/><text class="event-n" x="185.7" y="20">1</text><line class="event" x1="417.5" x2="417.5" y1="10" y2="218"/><text class="event-n" x="420.5" y="20">2</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,216.6 189.3,216.6 191.6,216.5 193.8,215.2 196.0,215.2 198.2,215.2 200.4,211.0 202.6,211.0 204.8,211.0 207.1,204.1 209.3,204.1 211.5,204.1 213.7,204.1 215.9,197.1 218.1,190.1 220.4,183.1 222.6,176.2 224.8,165.4 227.0,165.4 229.2,165.4 231.4,165.4 233.6,165.4 235.9,165.4 238.1,165.4 240.3,165.4 242.5,165.4 244.7,165.4 246.9,165.4 249.2,165.4 251.4,165.4 253.6,165.4 255.8,165.4 258.0,165.4 260.2,165.4 262.4,165.4 264.7,165.4 266.9,165.4 269.1,165.4 271.3,165.4 273.5,165.4 275.7,165.4 277.9,165.4 280.2,165.4 282.4,165.4 284.6,165.4 286.8,165.4 289.0,165.4 291.2,165.4 293.5,165.4 295.7,165.4 297.9,165.4 300.1,165.4 302.3,165.4 304.5,165.4 306.7,165.4 309.0,165.4 311.2,165.1 313.4,148.3 315.6,148.3 317.8,148.3 320.0,148.3 322.3,148.0 324.5,146.7 326.7,144.5 328.9,140.3 331.1,137.1 333.3,135.4 335.5,133.7 337.8,131.9 340.0,126.5 342.2,121.3 344.4,121.3 346.6,118.1 348.8,114.2 351.1,111.5 353.3,108.0 355.5,106.4 357.7,104.4 359.9,102.3 362.1,101.4 364.3,98.7 366.6,95.8 368.8,94.2 371.0,92.4 373.2,89.1 375.4,84.5 377.6,80.4 379.8,79.0 382.1,78.5 384.3,78.5 386.5,78.5 388.7,78.5 390.9,78.5 393.1,78.5 395.4,78.5 397.6,78.5 399.8,78.2 402.0,78.2 404.2,78.2 406.4,78.2 408.6,78.2 410.9,78.2 413.1,78.2 415.3,77.4 417.5,77.4 419.7,77.4 421.9,77.4 424.2,80.2 426.4,80.8 428.6,81.3 430.8,82.6 433.0,86.7 435.2,87.7 437.4,92.9 439.7,93.6 441.9,94.8 444.1,94.8 446.3,94.9 448.5,95.0 450.7,95.4 452.9,95.4 455.2,93.2 457.4,92.5 459.6,93.1 461.8,93.9 464.0,93.9 466.2,95.0 468.5,95.1 470.7,95.2 472.9,91.3 475.1,91.7 477.3,89.5 479.5,89.7 481.7,90.0 484.0,90.7 486.2,90.7 488.4,91.2 490.6,91.5 492.8,91.5 495.0,91.7 497.3,93.1 499.5,92.7 501.7,93.4 503.9,93.4 506.1,93.4 508.3,93.3 510.5,93.6 512.8,93.7 515.0,85.7 517.2,79.6 519.4,81.1 521.6,80.5 523.8,56.2 526.1,56.4 528.3,52.4 530.5,43.2 532.7,43.9 534.9,44.4 537.1,44.5 539.3,44.6 541.6,45.0 543.8,45.5 546.0,45.7 548.2,43.0 550.4,41.4 552.6,35.5 554.8,32.6 557.1,33.3 559.3,33.7 561.5,34.3 563.7,35.0 565.9,33.6 568.1,31.4 570.4,29.1 572.6,27.8 574.8,25.0 577.0,25.3 579.2,25.5 581.4,24.9 583.6,28.3 585.9,29.0 588.1,29.9 590.3,28.8 592.5,29.0 594.7,29.4 596.9,30.3 599.2,31.0 601.4,31.6 603.6,32.1 605.8,32.6 608.0,33.1 610.2,31.7 612.4,31.7 614.7,31.7 616.9,31.7 619.1,31.7 621.3,31.7 623.5,31.7 625.7,31.7 627.9,31.7 630.2,31.7 632.4,42.6 634.6,42.6 636.8,42.5 639.0,42.4 641.2,31.1 643.5,31.0 645.7,30.5 647.9,30.3 650.1,29.6 652.3,30.3 654.5,30.3 656.7,30.8 659.0,32.2 661.2,48.3 663.4,28.4 665.6,27.3 667.8,26.4 670.0,25.8 672.3,33.3 674.5,26.6 676.7,27.3 678.9,31.3 681.1,31.6 683.3,31.8 685.5,31.0 687.8,29.8 690.0,29.9 692.2,30.0 694.4,30.0 696.6,30.0 698.8,30.1 701.1,30.1 703.3,29.3 705.5,28.8 707.7,27.3 709.9,26.9 712.1,26.0 714.3,25.6 716.6,24.4 718.8,23.0 721.0,22.2 723.2,21.6 725.4,19.2 727.6,17.3 729.8,17.6 732.1,15.1 734.3,10.5 736.5,10.1 738.7,10.1 740.9,10.0 743.1,10.0 745.4,11.7 747.6,12.1 749.8,17.4 752.0,18.5"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">457,729</td>
+<td class="num hide-sm">6,750</td><td class="num">477,240</td>
+<td class="num hide-sm">2026-11-24</td><td class="num hide-sm">2022-02-01</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 14 January 2022: Added to Lido's registry as operator 1/20, named "HashQuark" (<a href="https://etherscan.io/tx/0xd7b6f290f6f7447e12ba4a3781ea08ad7cb699924e7bf75cf808c79533f88969">transaction</a>)</li><li><span class="n">2</span> 26 January 2024: Lido operator 1/20 renamed from "HashQuark" to "HashKey Cloud" in Lido's registry (<a href="https://etherscan.io/tx/0x3ac00633d92351d7f34e25854b14a9c88cdb1cc6b776aa7bb1046eff4b4da48d">transaction</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">5,838</td>
+<td class="num">60%</td><td>Geth 70%, Nethermind 30%</td><td>Prysm 66%, Lighthouse 34%</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>HashKey Cloud <span class="mono muted">lido/1/20</span></li><li>HashKey Cloud-PTO <span class="mono muted">lido/4/29</span></li><li>HashKey Cloud <span class="mono muted">lido/group/4.22</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0247-hashkey-cloud.html">0247</a> Defines HashKey Cloud (node operator)</li><li><a href="../decisions/0288-hashkey-cloud-lido-operators.html">0288</a> Lido&#x27;s operator group 4.22 (&quot;HashKey Cloud&quot;) and the operators it lists are run by HashKey Cloud.</li><li><a href="../decisions/0361-hashkey-cloud-runs-htx-0xd19d.html">0361</a> The validators of HTX&#x27;s staking address 0xd19d…a482 are run by HashKey Cloud: they took up three of its rarely used builds within hours of HashKey Cloud&#x27;s fleets, and left a fourth with them.</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x6a54cf0befd629a8f74348bb622a84a63f944532">0x6a54cf0befd629a8f74348bb622a84a63f944532</a></td><td><a href="../tags/etherfi-operator-hashkey-cloud-0x6a54.html">node operator</a></td><td class="hide-sm">inferred</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0xd19d8ee0a736bf643f53e3dc5489ac94e947a482">0xd19d8ee0a736bf643f53e3dc5489ac94e947a482</a></td><td>withdrawal address</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0xf2659cc196829c6676b1e0e1a71a8797cec6778a">0xf2659cc196829c6676b1e0e1a71a8797cec6778a</a></td><td><a href="../tags/ssv-operator-owner-hashkey-cloud.html">node operator</a></td><td class="hide-sm">first_party</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

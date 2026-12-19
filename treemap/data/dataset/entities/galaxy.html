@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Galaxy</h1>
+<p><span class="chip">node operator</span> <span class="mono muted">galaxy</span></p>
+<p><strong>How much ETH Galaxy has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Galaxy. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">572k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">1.1M</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><line class="event" x1="472.9" x2="472.9" y1="10" y2="218"/><text class="event-n" x="475.9" y="20">1</text><line class="event" x1="484.0" x2="484.0" y1="10" y2="218"/><text class="event-n" x="487.0" y="32">2</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,217.9 362.1,217.9 364.3,217.9 366.6,216.1 368.8,216.1 371.0,216.1 373.2,214.3 375.4,214.3 377.6,214.3 379.8,212.7 382.1,212.7 384.3,212.7 386.5,212.7 388.7,212.7 390.9,212.7 393.1,212.7 395.4,212.7 397.6,212.7 399.8,212.2 402.0,212.2 404.2,212.2 406.4,212.2 408.6,212.2 410.9,212.2 413.1,212.2 415.3,212.2 417.5,212.2 419.7,212.2 421.9,218.0 424.2,218.0 426.4,218.0 428.6,208.6 430.8,208.6 433.0,208.6 435.2,211.4 437.4,211.4 439.7,211.4 441.9,211.4 444.1,211.4 446.3,211.4 448.5,211.4 450.7,211.4 452.9,211.4 455.2,211.4 457.4,211.4 459.6,211.4 461.8,211.4 464.0,211.4 466.2,211.4 468.5,211.4 470.7,211.4 472.9,211.4 475.1,211.4 477.3,211.4 479.5,211.4 481.7,211.4 484.0,211.4 486.2,211.4 488.4,211.4 490.6,211.4 492.8,211.6 495.0,211.6 497.3,211.6 499.5,211.6 501.7,211.6 503.9,211.6 506.1,211.6 508.3,211.6 510.5,211.6 512.8,211.6 515.0,211.6 517.2,218.0 519.4,218.0 521.6,218.0 523.8,218.0 526.1,211.5 528.3,211.5 530.5,211.5 532.7,218.0 534.9,218.0 537.1,218.0 539.3,218.0 541.6,218.0 543.8,218.0 546.0,218.0 548.2,218.0 550.4,218.0 552.6,218.0 554.8,218.0 557.1,218.0 559.3,218.0 561.5,218.0 563.7,218.0 565.9,218.0 568.1,218.0 570.4,218.0 572.6,217.9 574.8,218.0 577.0,216.8 579.2,214.5 581.4,213.7 583.6,212.2 585.9,212.3 588.1,203.7 590.3,190.1 592.5,186.0 594.7,183.6 596.9,183.3 599.2,187.1 601.4,187.1 603.6,186.9 605.8,186.9 608.0,186.3 610.2,186.3 612.4,186.3 614.7,186.3 616.9,172.4 619.1,149.2 621.3,134.8 623.5,131.8 625.7,130.2 627.9,129.7 630.2,129.6 632.4,128.9 634.6,128.9 636.8,133.0 639.0,132.9 641.2,132.9 643.5,132.9 645.7,132.8 647.9,132.8 650.1,132.0 652.3,132.0 654.5,134.9 656.7,134.8 659.0,132.2 661.2,132.2 663.4,132.1 665.6,132.0 667.8,132.0 670.0,132.0 672.3,132.0 674.5,131.9 676.7,131.8 678.9,127.8 681.1,120.5 683.3,116.1 685.5,116.1 687.8,110.6 690.0,109.7 692.2,105.5 694.4,104.7 696.6,107.6 698.8,106.6 701.1,105.2 703.3,105.2 705.5,105.1 707.7,103.4 709.9,103.4 712.1,103.3 714.3,103.4 716.6,107.8 718.8,107.7 721.0,107.7 723.2,108.3 725.4,108.1 727.6,103.5 729.8,95.7 732.1,90.4 734.3,80.8 736.5,75.9 738.7,73.7 740.9,73.0 743.1,71.8 745.4,73.7 747.6,73.4 749.8,84.8 752.0,86.6"><title>Allocator</title></polyline><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,217.9 362.1,217.9 364.3,217.9 366.6,216.5 368.8,216.5 371.0,216.5 373.2,215.2 375.4,215.2 377.6,215.2 379.8,214.0 382.1,214.0 384.3,214.0 386.5,214.0 388.7,214.0 390.9,214.0 393.1,214.0 395.4,214.0 397.6,214.0 399.8,213.8 402.0,213.8 404.2,213.8 406.4,213.8 408.6,213.8 410.9,213.8 413.1,213.8 415.3,213.8 417.5,213.8 419.7,213.8 421.9,217.9 424.2,217.9 426.4,217.9 428.6,211.9 430.8,211.9 433.0,211.9 435.2,212.4 437.4,212.4 439.7,212.4 441.9,212.4 444.1,212.4 446.3,212.4 448.5,212.4 450.7,212.4 452.9,212.4 455.2,212.3 457.4,212.3 459.6,212.3 461.8,212.3 464.0,212.3 466.2,212.3 468.5,212.3 470.7,212.3 472.9,161.8 475.1,162.0 477.3,162.3 479.5,162.4 481.7,162.5 484.0,162.8 486.2,162.8 488.4,163.0 490.6,163.2 492.8,163.3 495.0,163.4 497.3,164.0 499.5,163.8 501.7,164.1 503.9,164.1 506.1,164.1 508.3,164.1 510.5,164.2 512.8,164.2 515.0,164.1 517.2,169.6 519.4,170.2 521.6,170.4 523.8,170.6 526.1,167.1 528.3,167.2 530.5,167.5 532.7,171.4 534.9,171.6 537.1,172.0 539.3,172.0 541.6,172.2 543.8,172.4 546.0,172.5 548.2,172.7 550.4,172.7 552.6,172.7 554.8,172.9 557.1,173.2 559.3,173.3 561.5,173.6 563.7,173.9 565.9,174.0 568.1,174.5 570.4,174.7 572.6,170.4 574.8,169.2 577.0,167.6 579.2,162.1 581.4,161.1 583.6,159.2 585.9,159.4 588.1,150.8 590.3,138.3 592.5,134.6 594.7,133.3 596.9,133.3 599.2,134.0 601.4,134.2 603.6,134.3 605.8,134.5 608.0,134.2 610.2,134.1 612.4,134.1 614.7,130.3 616.9,116.5 619.1,93.3 621.3,79.6 623.5,76.6 625.7,75.0 627.9,74.7 630.2,74.7 632.4,74.0 634.6,74.4 636.8,79.0 639.0,79.2 641.2,79.1 643.5,79.0 645.7,78.7 647.9,78.6 650.1,77.6 652.3,77.9 654.5,80.7 656.7,81.5 659.0,79.4 661.2,77.4 663.4,76.8 665.6,76.9 667.8,75.5 670.0,75.2 672.3,75.3 674.5,75.4 676.7,75.6 678.9,73.2 681.1,66.0 683.3,61.6 685.5,61.3 687.8,55.1 690.0,53.4 692.2,49.1 694.4,48.3 696.6,52.1 698.8,51.2 701.1,49.8 703.3,49.4 705.5,49.1 707.7,46.8 709.9,46.5 712.1,46.0 714.3,45.5 716.6,49.5 718.8,48.7 721.0,48.3 723.2,48.4 725.4,47.8 727.6,42.8 729.8,34.6 732.1,28.9 734.3,19.2 736.5,14.2 738.7,12.0 740.9,13.5 743.1,10.0 745.4,12.6 747.6,11.2 749.8,22.6 752.0,27.9"><title>Operator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">722,646</td>
+<td class="num hide-sm">4,891</td><td class="num">804,047</td>
+<td class="num hide-sm">2026-11-24</td><td class="num hide-sm">2023-08-01</td>
+<td class="num hide-sm">now</td></tr><tr><td>Operator</td><td class="num">1,045,603</td>
+<td class="num hide-sm">7,879</td><td class="num">1,143,856</td>
+<td class="num hide-sm">2026-11-24</td><td class="num hide-sm">2023-03-28</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 19 July 2024: Took over Lido operator 1/23 from <a href="cryptomanufaktur.html">CryptoManufaktur</a> (<a href="../decisions/0286-galaxy-lido-operators.html">decision</a>)</li><li><span class="n">2</span> 24 August 2024: Lido operator 1/23 renamed from "CryptoManufaktur" to "Galaxy" in Lido's registry (<a href="https://etherscan.io/tx/0x14bd64e4262041d762de83edce9a0b4c88dbb49ef678e3fd524cdc4cfdc3d88c">transaction</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">9,734</td>
+<td class="num">95%</td><td>Besu 100%, Geth <1%</td><td>Teku 100%, Lighthouse <1%</td></tr><tr><td>Operator</td><td class="num">11,971</td>
+<td class="num">94%</td><td>Besu 100%, Reth <1%, Geth <1%</td><td>Teku 100%, Lodestar <1%, Lighthouse <1%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Galaxy › Galaxy-run validators (by graffiti) › Graffiti names Galaxy</td><td class="num">606,805</td><td class="num hide-sm">670,879</td></tr><tr><td>Galaxy › Galaxy direct staking › 119 named validators (from May 2026)</td><td class="num">113,537</td><td class="num hide-sm">140,434</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0x52c1…7fdd</td><td class="num">0</td><td class="num hide-sm">30,880</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0x64e6…6922</td><td class="num">0</td><td class="num hide-sm">15,296</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0x62de…a2d9</td><td class="num">0</td><td class="num hide-sm">12,480</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0xc308…a808</td><td class="num">0</td><td class="num hide-sm">9,024</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Other rationales (9)</td><td class="num">2,304</td><td class="num hide-sm">5,984</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0xbb32…d1a9</td><td class="num">0</td><td class="num hide-sm">5,952</td></tr><tr><td>Galaxy › Galaxy-run validators (by graffiti on a shared withdrawal address) › Shares address 0x9bc8…71c4</td><td class="num">0</td><td class="num hide-sm">4,256</td></tr><tr><td>Galaxy › Galaxy-run validators (by relay registrations) › Registration operator as allocator</td><td class="num">0</td><td class="num hide-sm">50</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>Galaxy <span class="mono muted">lido/1/23</span></li><li>Galaxy - PTO <span class="mono muted">lido/4/42</span></li><li>Galaxy <span class="mono muted">lido/group/4.31</span></li><li>Galaxy <span class="mono muted">liquid-collective/operator/4</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0286-galaxy-lido-operators.html">0286</a> Lido&#x27;s operator group 4.31 (&quot;Galaxy&quot;) and the operators it lists are run by Galaxy, from Galaxy&#x27;s acquisition of CryptoManufaktur&#x27;s assets.</li><li><a href="../decisions/0314-cryptomanufaktur-lido-operator.html">0314</a> Lido operator 1/23 was CryptoManufaktur&#x27;s until Galaxy acquired its assets in July 2024.</li><li><a href="../decisions/0328-galaxy-direct-name.html">0328</a> Defines Galaxy direct staking (direct staking)</li><li><a href="../decisions/0331-ethb-galaxy.html">0331</a> The iShares Staked Ethereum Trust (ETHB) splits each custody deposit 40/33/27 across its three approved validators; the 119 validators of the 40% share and of the seed deposits are Galaxy&#x27;s.</li><li><a href="../decisions/0356-galaxy-liquid-collective-operator.html">0356</a> Liquid Collective operator 4 (&quot;Galaxy&quot;) is run by Galaxy.</li></ul>
+</main>
+</body>
+</html>

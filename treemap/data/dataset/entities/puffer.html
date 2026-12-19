@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puffer: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Puffer</h1>
+<p><span class="chip">liquid staking protocol</span> <span class="mono muted">puffer</span></p>
+<p><strong>How much ETH Puffer has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Puffer. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">145k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">290k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,218.0 260.2,218.0 262.4,218.0 264.7,218.0 266.9,218.0 269.1,218.0 271.3,218.0 273.5,218.0 275.7,218.0 277.9,218.0 280.2,218.0 282.4,218.0 284.6,218.0 286.8,218.0 289.0,218.0 291.2,218.0 293.5,218.0 295.7,218.0 297.9,218.0 300.1,218.0 302.3,218.0 304.5,218.0 306.7,218.0 309.0,218.0 311.2,218.0 313.4,218.0 315.6,218.0 317.8,218.0 320.0,218.0 322.3,218.0 324.5,218.0 326.7,218.0 328.9,218.0 331.1,218.0 333.3,218.0 335.5,218.0 337.8,218.0 340.0,218.0 342.2,218.0 344.4,218.0 346.6,218.0 348.8,218.0 351.1,218.0 353.3,218.0 355.5,218.0 357.7,218.0 359.9,218.0 362.1,218.0 364.3,218.0 366.6,218.0 368.8,218.0 371.0,218.0 373.2,218.0 375.4,218.0 377.6,218.0 379.8,218.0 382.1,218.0 384.3,218.0 386.5,218.0 388.7,218.0 390.9,218.0 393.1,218.0 395.4,218.0 397.6,218.0 399.8,218.0 402.0,218.0 404.2,218.0 406.4,218.0 408.6,218.0 410.9,218.0 413.1,218.0 415.3,218.0 417.5,218.0 419.7,218.0 421.9,218.0 424.2,218.0 426.4,218.0 428.6,218.0 430.8,218.0 433.0,218.0 435.2,218.0 437.4,218.0 439.7,218.0 441.9,218.0 444.1,218.0 446.3,218.0 448.5,218.0 450.7,213.7 452.9,209.3 455.2,199.0 457.4,198.3 459.6,195.5 461.8,195.4 464.0,194.6 466.2,171.5 468.5,180.6 470.7,153.9 472.9,148.8 475.1,136.9 477.3,111.9 479.5,105.4 481.7,102.7 484.0,97.6 486.2,93.6 488.4,71.9 490.6,59.5 492.8,55.2 495.0,53.7 497.3,10.0 499.5,12.4 501.7,15.5 503.9,11.3 506.1,61.2 508.3,117.3 510.5,119.2 512.8,119.8 515.0,133.7 517.2,150.5 519.4,150.5 521.6,156.5 523.8,156.5 526.1,158.9 528.3,159.2 530.5,179.1 532.7,179.1 534.9,179.8 537.1,179.8 539.3,179.8 541.6,179.9 543.8,179.9 546.0,179.9 548.2,179.9 550.4,180.0 552.6,180.0 554.8,180.0 557.1,180.1 559.3,180.1 561.5,180.1 563.7,180.2 565.9,180.3 568.1,180.4 570.4,180.4 572.6,180.4 574.8,180.4 577.0,180.5 579.2,180.5 581.4,182.7 583.6,183.5 585.9,191.5 588.1,191.5 590.3,191.5 592.5,191.5 594.7,195.0 596.9,195.4 599.2,195.4 601.4,195.4 603.6,195.4 605.8,195.4 608.0,195.4 610.2,195.4 612.4,195.4 614.7,195.4 616.9,195.4 619.1,195.4 621.3,195.4 623.5,195.4 625.7,193.8 627.9,191.7 630.2,191.7 632.4,191.7 634.6,191.7 636.8,196.3 639.0,196.3 641.2,196.3 643.5,196.3 645.7,196.3 647.9,196.3 650.1,196.3 652.3,196.3 654.5,197.4 656.7,197.4 659.0,197.4 661.2,197.4 663.4,197.4 665.6,197.4 667.8,197.4 670.0,197.4 672.3,197.4 674.5,197.4 676.7,198.5 678.9,198.5 681.1,198.5 683.3,198.5 685.5,198.5 687.8,199.1 690.0,199.1 692.2,199.1 694.4,200.6 696.6,200.6 698.8,200.6 701.1,201.3 703.3,201.3 705.5,201.3 707.7,201.3 709.9,201.3 712.1,201.3 714.3,201.3 716.6,210.0 718.8,210.0 721.0,210.0 723.2,210.0 725.4,210.0 727.6,210.0 729.8,210.0 732.1,211.1 734.3,211.1 736.5,211.1 738.7,211.1 740.9,212.4 743.1,212.4 745.4,212.4 747.6,212.4 749.8,212.4 752.0,212.4"><title>Allocator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">7,840</td>
+<td class="num hide-sm">245</td><td class="num">290,176</td>
+<td class="num hide-sm">2024-10-08</td><td class="num hide-sm">2024-05-14</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">131</td>
+<td class="num">89%</td><td>Geth 100%</td><td>Prysm 100%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Puffer › Puffer pufETH › Other rationales (77)</td><td class="num">128</td><td class="num hide-sm">93,760</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x00c8…3acc</td><td class="num">0</td><td class="num hide-sm">15,872</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x40dc…fd36</td><td class="num">0</td><td class="num hide-sm">15,680</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xd338…e47b</td><td class="num">0</td><td class="num hide-sm">15,680</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x7791…a477</td><td class="num">0</td><td class="num hide-sm">15,552</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x7c1b…4c3c</td><td class="num">3,200</td><td class="num hide-sm">15,072</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x05e8…3e3f</td><td class="num">0</td><td class="num hide-sm">14,912</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x0e54…6944</td><td class="num">0</td><td class="num hide-sm">14,592</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xa76e…f159</td><td class="num">0</td><td class="num hide-sm">13,920</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x83fc…4e02</td><td class="num">0</td><td class="num hide-sm">13,856</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xc303…5461</td><td class="num">0</td><td class="num hide-sm">13,760</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xdd6c…a67c</td><td class="num">4,512</td><td class="num hide-sm">12,544</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xad3b…5d9c</td><td class="num">0</td><td class="num hide-sm">10,560</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x4bbe…d55f</td><td class="num">0</td><td class="num hide-sm">8,416</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x6d06…512f</td><td class="num">0</td><td class="num hide-sm">7,808</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x1c35…f70c</td><td class="num">0</td><td class="num hide-sm">7,136</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x1719…7bcf</td><td class="num">0</td><td class="num hide-sm">6,944</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x9540…47a6</td><td class="num">0</td><td class="num hide-sm">6,144</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x79a2…6764</td><td class="num">0</td><td class="num hide-sm">4,800</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0xde37…6ce7</td><td class="num">0</td><td class="num hide-sm">4,032</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x9481…2b4e</td><td class="num">0</td><td class="num hide-sm">3,904</td></tr><tr><td>Puffer › Puffer pufETH › Withdraws to 0x123f…602a</td><td class="num">0</td><td class="num hide-sm">3,488</td></tr></tbody></table></div>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0xf7b6b32492c2e13799d921e84202450131bd238b">0xf7b6b32492c2e13799d921e84202450131bd238b</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

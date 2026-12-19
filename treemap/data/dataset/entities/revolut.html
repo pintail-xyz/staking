@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revolut: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Revolut</h1>
+<p><span class="chip">exchange</span> <span class="mono muted">revolut</span></p>
+<p><strong>How much ETH Revolut has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 19 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Revolut. <span class="muted">Recorded for 91% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 85% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.8% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 5.9% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">65k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">131k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="178.3" y="234" text-anchor="middle">2022</text><text x="293.5" y="234" text-anchor="middle">2023</text><text x="408.6" y="234" text-anchor="middle">2024</text><text x="526.1" y="234" text-anchor="middle">2025</text><text x="641.2" y="234" text-anchor="middle">2026</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.9,218.0 63.1,218.0 65.3,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.2,218.0 76.4,218.0 78.6,218.0 80.8,218.0 83.0,218.0 85.2,218.0 87.4,218.0 89.7,218.0 91.9,218.0 94.1,218.0 96.3,218.0 98.5,218.0 100.7,218.0 102.9,218.0 105.2,218.0 107.4,218.0 109.6,218.0 111.8,218.0 114.0,218.0 116.2,218.0 118.5,218.0 120.7,218.0 122.9,218.0 125.1,218.0 127.3,218.0 129.5,218.0 131.7,218.0 134.0,218.0 136.2,218.0 138.4,218.0 140.6,218.0 142.8,218.0 145.0,218.0 147.3,218.0 149.5,218.0 151.7,218.0 153.9,218.0 156.1,218.0 158.3,218.0 160.5,218.0 162.8,218.0 165.0,218.0 167.2,218.0 169.4,218.0 171.6,218.0 173.8,218.0 176.1,218.0 178.3,218.0 180.5,218.0 182.7,218.0 184.9,218.0 187.1,218.0 189.3,218.0 191.6,218.0 193.8,218.0 196.0,218.0 198.2,218.0 200.4,218.0 202.6,218.0 204.8,218.0 207.1,218.0 209.3,218.0 211.5,218.0 213.7,218.0 215.9,218.0 218.1,218.0 220.4,218.0 222.6,218.0 224.8,218.0 227.0,218.0 229.2,218.0 231.4,218.0 233.6,218.0 235.9,218.0 238.1,218.0 240.3,218.0 242.5,218.0 244.7,218.0 246.9,218.0 249.2,218.0 251.4,218.0 253.6,218.0 255.8,218.0 258.0,217.9 260.2,217.9 262.4,217.9 264.7,217.9 266.9,217.9 269.1,217.9 271.3,217.9 273.5,217.9 275.7,217.9 277.9,217.9 280.2,217.9 282.4,217.9 284.6,217.9 286.8,217.9 289.0,217.9 291.2,217.9 293.5,217.9 295.7,217.9 297.9,217.9 300.1,217.9 302.3,217.4 304.5,211.6 306.7,201.1 309.0,197.9 311.2,196.1 313.4,194.1 315.6,190.9 317.8,188.4 320.0,186.9 322.3,185.4 324.5,184.1 326.7,181.4 328.9,180.3 331.1,179.6 333.3,182.2 335.5,182.0 337.8,181.9 340.0,181.7 342.2,181.6 344.4,181.7 346.6,181.7 348.8,181.9 351.1,181.2 353.3,180.0 355.5,180.2 357.7,179.1 359.9,177.8 362.1,176.1 364.3,173.0 366.6,171.1 368.8,169.8 371.0,168.1 373.2,165.6 375.4,164.1 377.6,162.0 379.8,159.1 382.1,156.8 384.3,156.2 386.5,156.0 388.7,155.2 390.9,154.2 393.1,153.8 395.4,153.3 397.6,151.9 399.8,151.8 402.0,150.5 404.2,149.4 406.4,149.1 408.6,147.9 410.9,146.5 413.1,147.4 415.3,146.4 417.5,145.7 419.7,145.2 421.9,145.4 424.2,145.6 426.4,145.2 428.6,147.5 430.8,148.9 433.0,151.1 435.2,151.1 437.4,150.6 439.7,150.6 441.9,149.3 444.1,148.8 446.3,147.5 448.5,146.5 450.7,144.3 452.9,145.1 455.2,145.4 457.4,145.4 459.6,145.1 461.8,145.2 464.0,144.6 466.2,143.8 468.5,142.8 470.7,141.6 472.9,141.9 475.1,141.2 477.3,141.4 479.5,137.7 481.7,136.6 484.0,136.1 486.2,135.4 488.4,134.3 490.6,133.1 492.8,133.6 495.0,133.3 497.3,133.1 499.5,133.1 501.7,131.9 503.9,132.3 506.1,132.7 508.3,138.0 510.5,140.4 512.8,142.5 515.0,142.4 517.2,143.7 519.4,144.2 521.6,143.7 523.8,142.7 526.1,142.0 528.3,141.8 530.5,142.4 532.7,142.2 534.9,140.1 537.1,138.6 539.3,137.4 541.6,136.4 543.8,132.7 546.0,130.3 548.2,125.9 550.4,124.5 552.6,122.6 554.8,117.8 557.1,115.0 559.3,112.9 561.5,112.0 563.7,110.6 565.9,111.4 568.1,113.4 570.4,114.2 572.6,114.3 574.8,114.2 577.0,113.9 579.2,113.5 581.4,112.5 583.6,109.8 585.9,114.0 588.1,118.6 590.3,117.7 592.5,114.7 594.7,113.1 596.9,116.9 599.2,121.2 601.4,122.6 603.6,126.9 605.8,126.9 608.0,127.6 610.2,123.5 612.4,122.2 614.7,121.4 616.9,121.4 619.1,121.7 621.3,125.5 623.5,125.9 625.7,126.1 627.9,128.3 630.2,128.1 632.4,123.8 634.6,119.4 636.8,119.0 639.0,123.8 641.2,124.3 643.5,124.0 645.7,122.7 647.9,122.6 650.1,123.2 652.3,123.6 654.5,123.6 656.7,123.4 659.0,123.6 661.2,122.8 663.4,123.6 665.6,122.1 667.8,122.1 670.0,122.1 672.3,117.2 674.5,106.1 676.7,94.6 678.9,85.1 681.1,75.6 683.3,71.0 685.5,68.4 687.8,64.7 690.0,60.9 692.2,60.4 694.4,59.5 696.6,59.2 698.8,58.6 701.1,57.6 703.3,56.5 705.5,51.5 707.7,45.2 709.9,40.5 712.1,38.7 714.3,40.3 716.6,40.0 718.8,38.7 721.0,37.3 723.2,36.1 725.4,37.8 727.6,37.7 729.8,36.5 732.1,36.0 734.3,35.2 736.5,33.1 738.7,31.1 740.9,30.6 743.1,28.6 745.4,25.0 747.6,18.0 749.8,13.2 752.0,10.0"><title>Allocator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">130,816</td>
+<td class="num hide-sm">4,088</td><td class="num">130,816</td>
+<td class="num hide-sm">2026-12-19</td><td class="num hide-sm">2022-09-13</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">1,712</td>
+<td class="num">100%</td><td>Geth 100%, Reth <1%</td><td>Prysm 100%, Lighthouse <1%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Revolut › Revolut staking › Withdraws to 0x2b78…7470</td><td class="num">130,816</td><td class="num hide-sm">130,816</td></tr></tbody></table></div>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0118-revolut.html">0118</a> Defines Revolut (exchange)</li><li><a href="../decisions/0119-revolut-staking-name.html">0119</a> Defines Revolut staking (custodial staking)</li><li><a href="../decisions/0120-revolut-staking.html">0120</a> Validators deposited by an account funded only by a wallet that handled Revolut&#x27;s EURR stablecoin from before its launch, and withdrawing back to that account, are Revolut&#x27;s staking.</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x2b78035514401ed1592eb691b8673a93edf97470">0x2b78035514401ed1592eb691b8673a93edf97470</a></td><td>withdrawal address</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>
