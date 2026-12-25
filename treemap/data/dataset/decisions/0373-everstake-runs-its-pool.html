@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0373-everstake-runs-its-pool: Everstake runs the validators of its pooled staking, as its documentation says, from the Pool&#x27;s first deposit in Septemb</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Decisions</a> › 0373-everstake-runs-its-pool</p>
+<h1>Everstake runs the validators of its pooled staking, as its documentation says, from the Pool&#x27;s first deposit in September 2023.</h1>
+<p><span class="chip">Operator or owner</span><span class="chip">Service run by</span> <a href="../entities/everstake.html">Everstake</a> <span class="muted">from 2023-09-14, for <a href="../entities/everstake.html">Everstake pooled staking</a></span> <span class="muted">· decided 2026-12-23</span></p>
+<p class="lede">Validators that Everstake&#x27;s pooled staking allocates are run by Everstake, from 14 September 2023.</p>
+<h2>Grounds</h2><div class="card"><ul class="grounds"><li><span class="chip">First party</span>Everstake&#x27;s docs say its pool contract assigns funds to validators, and once 32 ETH accumulates its team runs them</li><li><span class="chip">On chain</span>Of the pool validators&#x27; 43,809 blocks, 42,309 are signed Everstake; the rest carry only client versions or nothing</li></ul></div>
+<h2>Explanation</h2><p>Everstake runs the validators of its pooled staking (the Pool contract Trezor Suite stakes through, decision 0003). Every validator the treemap places in Everstake&#x27;s pool, about 17,100 active validators with 0.55M ETH in December 2026, is recorded as run by Everstake from the Pool&#x27;s first deposit, unless other evidence names a different operator.</p>
+<p><strong>What Everstake says.</strong> <a href="https://docs.everstake.one/staking-docs/procotols/ethereum-eth/ethereum-native-eth">Everstake&#x27;s documentation of its ETH staking</a> explains that its smart contract gathers ETH and assigns it to a validator, and that once 32 ETH has accumulated, &quot;our team will ensure the highest uptime&quot;, securing and monitoring the stake and updating the staking software.</p>
+<p><strong>What the chain shows.</strong> Of the 43,809 blocks the pool&#x27;s validators have proposed, 42,309 are signed Everstake. The rest carry only consensus client versions, since late 2026 mostly from validators that also register with relays as part of Everstake&#x27;s fleet, or are blank; none names another operator. This decision covers the pool&#x27;s newer validators that have not yet proposed a block naming Everstake.</p>
+<p><strong>From when.</strong> From 14 September 2023, the Pool&#x27;s first deposit.</p>
+<h2>What would change it</h2><p>Everstake naming another company as running pool validators, or pool validators&#x27; blocks naming another operator.</p>
+<h2>Evidence</h2><p class="muted">Transactions and contract calls anyone can repeat on their own node.</p><div class="card"><ul class="grounds"><li><a href="0003-everstake-pool.html">0003-everstake-pool</a></li><li><span class="mono">Everstake, 42,309 of the pool validators&#x27; 43,809 blocks to slot 15,918,182</span> — The other 1,500 carry Lighthouse version strings (from slot 15,322,952) or are blank; none names another operator</li></ul></div>
+<h2>Sources</h2><div class="card"><a href="https://docs.everstake.one/staking-docs/procotols/ethereum-eth/ethereum-native-eth">Ethereum (native ETH), Everstake staking docs</a><div class="muted" style="font-size:13px">Everstake (docs.everstake.one) · the entity&#x27;s own · retrieved 2026-12-23</div><p class="excerpt">How does Everstake Smart Contract work? Everstake Smart Contract gathers ETH and assigns funds to the appropriate validator. Once 32 ETH has accumulated, our team will ensure the highest uptime. This includes securing and monitoring the deposited stakes as well as performing necessary updates to the staking software.</p><div class="muted mono">sha256 ea9e7dffbbb29bfaa04c7a93d93467eb1f6b44665846d4fdbf8e577292df7390</div></div>
+</main>
+</body>
+</html>

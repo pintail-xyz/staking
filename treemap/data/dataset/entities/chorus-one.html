@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorus One: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Chorus One</h1>
+<p><span class="chip">staking provider</span> <span class="mono muted">chorus-one</span></p>
+<p>Owned by <a href="bitwise.html">Bitwise</a> since 2026-02-24 (<a href="../decisions/0260-chorus-one-owned-by-bitwise.html">decision</a>). From that date its stake also counts towards Bitwise's, shown on <a href="bitwise.html">Bitwise's page</a> with its subsidiaries; the figures below are its own.</p>
+<p><strong>How much ETH Chorus One has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 24 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Chorus One. <span class="muted">Recorded for 92% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 89% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.9% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.5% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">165k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">331k</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="177.9" y="234" text-anchor="middle">2022</text><text x="292.7" y="234" text-anchor="middle">2023</text><text x="407.5" y="234" text-anchor="middle">2024</text><text x="524.6" y="234" text-anchor="middle">2025</text><text x="639.4" y="234" text-anchor="middle">2026</text><line class="event" x1="58.6" x2="58.6" y1="10" y2="218"/><text class="event-n" x="61.6" y="20">1</text><line class="event" x1="654.8" x2="654.8" y1="10" y2="218"/><text class="event-n" x="657.8" y="20">2</text><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.8,218.0 63.0,218.0 65.2,216.7 67.5,216.0 69.7,215.2 71.9,210.2 74.1,206.6 76.3,204.9 78.5,197.9 80.7,197.4 82.9,197.0 85.1,196.5 87.3,196.4 89.5,196.2 91.7,195.8 94.0,192.7 96.2,186.5 98.4,185.8 100.6,185.8 102.8,182.8 105.0,169.7 107.2,169.7 109.4,169.7 111.6,169.7 113.8,169.7 116.0,169.7 118.2,164.5 120.5,164.5 122.7,156.3 124.9,156.2 127.1,152.0 129.3,146.1 131.5,137.5 133.7,137.5 135.9,137.5 138.1,137.5 140.3,132.1 142.5,121.8 144.7,117.4 147.0,117.4 149.2,117.4 151.4,117.4 153.6,117.4 155.8,117.4 158.0,117.4 160.2,117.4 162.4,117.4 164.6,117.4 166.8,117.4 169.0,117.4 171.2,117.4 173.5,117.4 175.7,117.4 177.9,117.4 180.1,117.4 182.3,117.4 184.5,117.4 186.7,117.4 188.9,117.4 191.1,117.4 193.3,117.4 195.5,117.4 197.7,117.4 199.9,117.4 202.2,117.4 204.4,117.4 206.6,117.4 208.8,117.4 211.0,117.4 213.2,117.4 215.4,117.4 217.6,88.1 219.8,80.3 222.0,77.1 224.2,77.1 226.4,77.1 228.7,77.1 230.9,77.1 233.1,77.1 235.3,77.1 237.5,77.1 239.7,77.1 241.9,77.1 244.1,77.1 246.3,77.1 248.5,77.1 250.7,77.1 252.9,77.1 255.2,77.1 257.4,77.1 259.6,77.1 261.8,77.1 264.0,77.1 266.2,77.1 268.4,77.1 270.6,77.1 272.8,77.1 275.0,77.1 277.2,77.1 279.4,77.1 281.7,77.1 283.9,77.1 286.1,77.1 288.3,77.1 290.5,77.1 292.7,77.1 294.9,77.1 297.1,77.1 299.3,77.1 301.5,77.1 303.7,77.1 305.9,77.1 308.2,77.1 310.4,77.1 312.6,77.1 314.8,77.1 317.0,77.1 319.2,77.1 321.4,77.1 323.6,77.1 325.8,77.1 328.0,77.1 330.2,77.1 332.4,77.1 334.6,77.1 336.9,77.1 339.1,77.1 341.3,77.1 343.5,77.1 345.7,73.9 347.9,68.0 350.1,64.2 352.3,59.2 354.5,57.0 356.7,54.1 358.9,51.1 361.1,49.7 363.4,45.8 365.6,41.6 367.8,39.3 370.0,36.8 372.2,31.9 374.4,25.3 376.6,19.5 378.8,18.8 381.0,28.3 383.2,28.3 385.4,35.4 387.6,35.5 389.9,36.9 392.1,39.4 394.3,39.8 396.5,39.8 398.7,39.8 400.9,37.9 403.1,37.9 405.3,37.5 407.5,37.4 409.7,37.4 411.9,37.4 414.1,37.4 416.4,37.4 418.6,37.4 420.8,36.7 423.0,35.6 425.2,35.5 427.4,34.0 429.6,33.8 431.8,33.8 434.0,33.8 436.2,34.6 438.4,37.1 440.6,38.8 442.9,38.9 445.1,38.3 447.3,37.9 449.5,38.3 451.7,38.3 453.9,35.0 456.1,34.1 458.3,35.0 460.5,36.1 462.7,36.1 464.9,37.6 467.1,36.3 469.4,36.7 471.6,36.6 473.8,37.2 476.0,38.2 478.2,35.4 480.4,35.8 482.6,36.5 484.8,36.5 487.0,36.9 489.2,37.2 491.4,36.7 493.6,36.5 495.8,38.5 498.1,37.8 500.3,38.9 502.5,38.9 504.7,38.7 506.9,38.7 509.1,39.2 511.3,39.1 513.5,38.2 515.7,37.6 517.9,39.7 520.1,40.6 522.3,41.1 524.6,41.4 526.8,41.6 529.0,42.6 531.2,43.6 533.4,44.2 535.6,45.6 537.8,40.0 540.0,39.4 542.2,39.9 544.4,25.7 546.6,26.5 548.8,23.6 551.1,17.2 553.3,17.0 555.5,15.0 557.7,12.5 559.9,13.5 562.1,14.9 564.3,15.2 566.5,18.1 568.7,13.7 570.9,14.1 573.1,13.3 575.3,10.0 577.6,13.4 579.8,12.5 582.0,11.8 584.2,13.3 586.4,19.4 588.6,26.3 590.8,26.6 593.0,39.6 595.2,40.9 597.4,47.9 599.6,48.7 601.8,49.5 604.1,47.3 606.3,47.4 608.5,44.8 610.7,44.0 612.9,42.8 615.1,42.8 617.3,42.8 619.5,42.5 621.7,40.8 623.9,40.8 626.1,40.8 628.3,40.7 630.5,39.8 632.8,39.8 635.0,39.6 637.2,41.6 639.4,38.3 641.6,38.2 643.8,33.9 646.0,33.5 648.2,33.2 650.4,34.3 652.6,38.3 654.8,38.8 657.0,41.9 659.3,38.6 661.5,36.0 663.7,34.4 665.9,32.2 668.1,45.7 670.3,47.0 672.5,96.2 674.7,192.5 676.9,191.5 679.1,190.7 681.3,186.9 683.5,185.5 685.8,184.0 688.0,187.1 690.2,187.2 692.4,187.4 694.6,187.4 696.8,187.4 699.0,187.4 701.2,187.3 703.4,185.8 705.6,184.8 707.8,184.8 710.0,184.9 712.3,184.5 714.5,185.0 716.7,185.5 718.9,185.2 721.1,185.2 723.3,184.8 725.5,183.8 727.7,183.5 729.9,183.5 732.1,183.7 734.3,183.7 736.5,182.3 738.8,182.1 741.0,181.5 743.2,181.4 745.4,181.1 747.6,181.1 749.8,181.2 752.0,181.2"><title>Operator</title></polyline></svg><div class="legend"><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Operator</td><td class="num">58,473</td>
+<td class="num hide-sm">1,267</td><td class="num">330,720</td>
+<td class="num hide-sm">2025-06-17</td><td class="num hide-sm">2021-01-12</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 19 December 2020: Added to Lido's registry as operator 1/3, named "Chorus One" (<a href="https://etherscan.io/tx/0x27d0756955d413ebefb7934c6dbcef025741e5bf860fdb147876596cceaa976f">transaction</a>)</li><li><span class="n">2</span> 24 February 2026: Owned by <a href="bitwise.html">Bitwise</a> from this date (<a href="../decisions/0260-chorus-one-owned-by-bitwise.html">decision</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Operator</td><td class="num">820</td>
+<td class="num">0%</td><td>–</td><td>–</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>Chorus One <span class="mono muted">lido/1/3</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0253-chorus-one.html">0253</a> Defines Chorus One (staking provider)</li><li><a href="../decisions/0256-chorus-one-lido-operator.html">0256</a> Lido operator 1/3 is Chorus One&#x27;s.</li><li><a href="../decisions/0260-chorus-one-owned-by-bitwise.html">0260</a> Bitwise owns Chorus One from 24 February 2026.</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0xe6d8d8ac54461b1c5ed15740eee322043f696c08">0xe6d8d8ac54461b1c5ed15740eee322043f696c08</a></td><td><a href="../tags/stakewise-vault-chorus-one-mev-max.html">node operator</a></td><td class="hide-sm">first_party</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

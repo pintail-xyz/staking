@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0364-blockdaemon-runs-0xb36e-and-0x1969: The validators withdrawing to two addresses deposited by one account are run by Blockdaemon: they run six cli</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Decisions</a> › 0364-blockdaemon-runs-0xb36e-and-0x1969</p>
+<h1>The validators withdrawing to two addresses deposited by one account are run by Blockdaemon: they run six client builds that, apart from them and Revolut, appear only in Blockdaemon&#x27;s fleets, and change to each within two days of Blockdaemon.</h1>
+<p><span class="chip">Attribution</span><span class="chip">Operator</span> <a href="../entities/blockdaemon.html">Blockdaemon</a> <span class="muted">· decided 2026-12-20</span></p>
+<p class="lede">Validators withdrawing to 0xb36e…55f3 and 0x1969…be0c are run by Blockdaemon.</p>
+<h2>Grounds</h2><div class="card"><ul class="grounds"><li><span class="chip">On chain</span>Since June 2026 they have run six client builds that, apart from them and Revolut&#x27;s staking, appear only in Blockdaemon&#x27;s fleets</li><li><span class="chip">On chain</span>They took up each build within two days of Blockdaemon&#x27;s fleets, most within half a day</li><li><span class="chip">On chain</span>Validators at 0xb36e…55f3 sign relay registrations in the same seconds as Revolut&#x27;s validators, which Blockdaemon runs (decision 0359)</li></ul></div>
+<h2>Explanation</h2><p>Validators withdrawing to 0xb36e…55f3 and 0x1969…be0c are run by Blockdaemon. Who allocated the stake is not identified. In December 2026 the two addresses had 972 active validators with about 31,000 ETH.</p>
+<p><strong>Client builds.</strong> Since June 2026 the validators&#x27; blocks have carried client codes, which record the execution and consensus client and the commit each was built from. Both addresses have run the same six builds, each pairing a Geth build with a consensus-client build. Among validators with an identified operator, these builds appear almost only in Blockdaemon&#x27;s fleets: 28,694 of their 28,703 blocks are Blockdaemon&#x27;s, and the rest are Figment&#x27;s. Revolut&#x27;s staking, which Blockdaemon runs (decision 0359), runs five of them. The two addresses took up each build within two days of Blockdaemon&#x27;s fleets, and most within half a day: the first on 11 June 2026, a few hours before Blockdaemon&#x27;s own fleet, and the latest on 3 December 2026, about 12 hours after it.</p>
+<p><strong>Relay registrations.</strong> Validators at 0xb36e…55f3 sign their registrations with MEV relays in the same seconds as Revolut&#x27;s validators, the pattern of keys managed by the same signing service.</p>
+<p><strong>Deposits.</strong> One account, 0x80c8…8900, made every deposit to both addresses, directly rather than through a staking provider&#x27;s contract. It made 50 other deposits in 2023, to two other addresses. Whose stake this is remains unknown.</p>
+<p><strong>Limits.</strong> Blockdaemon does not name these addresses, so the evidence is the client builds and the shared signing seconds. Before June 2026 the blocks carry no client codes; the operator is carried back to those years by the usual continuity method. The decision would change if Blockdaemon or the addresses&#x27; owner said another firm runs these validators, or if their client builds diverged from Blockdaemon&#x27;s fleets.</p>
+<h2>What would change it</h2><p>Blockdaemon or the addresses&#x27; owner saying another firm runs these validators, or their client builds diverging from Blockdaemon&#x27;s fleets.</p>
+<h2>Evidence</h2><p class="muted">Transactions and contract calls anyone can repeat on their own node.</p><div class="card"><ul class="grounds"><li><span class="mono">GE117ePR2b84, GE117ePMb590, GE117ePM6c79, GE117ePMca93, GE3d85PMf21b, GE1df3PMf21b</span> — Of the blocks with these builds by validators with an identified operator, 28,694 of 28,703 are Blockdaemon&#x27;s; Blockdaemon&#x27;s fleets took them up from 11 June, 7 July, 13 October, 14 October, 16 November and 2 December 2026</li><li><span class="mono">0x80c83c8463501a9fefffda1013d688aacc418900</span> — The account that made every deposit to both addresses (1,169 deposits, June 2023 to December 2026), and 50 deposits to two other addresses in 2023</li><li><a href="0359-blockdaemon-runs-revolut-staking.html">0359-blockdaemon-runs-revolut-staking</a></li></ul></div>
+<h2>Targets (2)</h2><details open><summary>The addresses or validators this decision covers</summary><ul style="list-style:none;padding:0"><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0xb36e9d2786005235ba9036585ecd4c40174555f3">0xb36e9d2786005235ba9036585ecd4c40174555f3</a></li><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0x19690e89ba103414bfcb944e2fb47ba2ed24be0c">0x19690e89ba103414bfcb944e2fb47ba2ed24be0c</a></li></ul></details>
+</main>
+</body>
+</html>

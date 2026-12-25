@@ -1,0 +1,94 @@
+{
+ "format": "stakalytics-treemap-dataset/2",
+ "licence": "CC-BY-4.0",
+ "generated_at": "2026-12-25T06:07:39Z",
+ "through_epoch": 498150,
+ "through_time": "2026-12-24T12:00:23Z",
+ "treemap_format": "stakalytics-treemap/1",
+ "lens": "allocator",
+ "provenance": {
+  "commit": "efb8ec58324af9728c284d495590270331f11219",
+  "uncommitted_changes": false,
+  "registry_sha256": "7929857840b6b9909a16f64bf15152196868b78174de6d280dc165376a1e9bd4"
+ },
+ "measure": "effective_balance_eth",
+ "files": [
+  {
+   "name": "validators.csv.gz",
+   "bytes": 4224164,
+   "sha256": "aebf9b7c88681f680a41da3e06bfca6f3015205641a8f351756c6f1fb924b35e",
+   "rows": 676603,
+   "description": "Active validators with their organisation, allocator, operator, principal and custodian"
+  },
+  {
+   "name": "addresses.csv",
+   "bytes": 3836243,
+   "sha256": "70f6548a4de71aed6adabdb6cfe317b4fc3a08310887ea5cc74da307f547f601",
+   "rows": 27931,
+   "description": "Execution-layer addresses with an identified role and entity"
+  },
+  {
+   "name": "entities.csv",
+   "bytes": 269772,
+   "sha256": "0e0a569d39cf0ff336d4858541d868caa09355a50917a68e6966fe422a6f5fc0",
+   "rows": 2094,
+   "description": "The entities named in the files: name, kind, parent and organisation"
+  },
+  {
+   "name": "boxes.csv",
+   "bytes": 265718,
+   "sha256": "8bc9e357b666a3c73d6a8bee0a03f8b5adaa31324d40b85a8d757a92523b4816",
+   "rows": 1337,
+   "description": "The treemap's boxes: what each rests on, and its stake now and at its peak"
+  },
+  {
+   "name": "decisions.json",
+   "bytes": 2151116,
+   "sha256": "e815ea6d832dadc14c37e617e2f4e9838a64a370a0b592190637acaa0edd433f",
+   "rows": 376,
+   "description": "Every decision: statement, explanation, targets, evidence, sources and the stake resting on it"
+  },
+  {
+   "name": "sources.json",
+   "bytes": 312781,
+   "sha256": "4a87913e7eab2456b0a3b02e526cc213bb2e54baa11fad1ed96480c88f19b795",
+   "rows": 614,
+   "description": "The sources cited: link, publisher, the passage relied on, and the hash of the copy kept"
+  },
+  {
+   "name": "methods.json",
+   "bytes": 200815,
+   "sha256": "c7d0afdfd2afe0020cb8799bb13e3e9c4e5bf816b71f1efb78d143d72fb4224f",
+   "rows": 74,
+   "description": "How claims are derived: each method's premises, heuristic and limits, and the anchors it uses"
+  },
+  {
+   "name": "attributions.parquet",
+   "bytes": 13249961,
+   "sha256": "5b9642092e379b880ee64b45ffb988635b4d29dc373510632a0d6384f0fa0fb3",
+   "rows": 3038595,
+   "description": "Each validator's treemap box over time, with its withdrawal credentials and clusters"
+  },
+  {
+   "name": "stake.parquet",
+   "bytes": 6013671,
+   "sha256": "00aefa23c635874d31c3f17f3ea942ffaaad1ed0bfc717a54dee8ff23e822733",
+   "rows": 2747065,
+   "description": "Each validator's effective balance over time, while active"
+  },
+  {
+   "name": "nodes.parquet",
+   "bytes": 88197,
+   "sha256": "6d8bd92463de6876d225ca3262d43449ad4ae38e93f11c9e447ef73fda9e6422",
+   "rows": 1678,
+   "description": "The treemap's boxes: path, kind, entity, basis, method, the decisions each rests on"
+  },
+  {
+   "name": "treemap.parquet",
+   "bytes": 360496,
+   "sha256": "addcee58eb5ec8da2755c13dc1263ac4006e34820873ad2c43ae11787f70b493",
+   "rows": 126338,
+   "description": "Each box's stake and validators at each frame, as the treemap shows them"
+  }
+ ]
+}

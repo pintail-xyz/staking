@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0363-etoro-staking-second-address: Validators withdrawing to a second address are attributed to eToro&#x27;s staking: its own depositing account deposited </title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Decisions</a> › 0363-etoro-staking-second-address</p>
+<h1>Validators withdrawing to a second address are attributed to eToro&#x27;s staking: its own depositing account deposited on the same days, often in the same blocks, as eToro&#x27;s, and its validators change client builds within hours of eToro&#x27;s fleet.</h1>
+<p><span class="chip">Attribution</span><span class="chip">Allocator</span> <a href="../entities/etoro.html">eToro staking</a> <span class="muted">· decided 2026-12-20</span></p>
+<p class="lede">Validators withdrawing to 0xc494…2f57 are attributed to eToro&#x27;s staking, with eToro as allocator.</p>
+<div class="stats"><div class="stat"><b>821</b><span>validators resting on it now</span></div><div class="stat"><b>26,272</b><span>ETH now</span></div><div class="stat"><b>26,272</b><span>ETH at its peak</span></div></div>
+<h2>Grounds</h2><div class="card"><ul class="grounds"><li><span class="chip">On chain</span>One account made every deposit here from July 2024 to December 2026 and none elsewhere, like eToro&#x27;s own depositing account</li><li><span class="chip">On chain</span>On 90 of the 102 days that account deposited, eToro&#x27;s account deposited too, and in 78 blocks both deposited</li><li><span class="chip">On chain</span>The validators took up each of six client builds within 15 hours of eToro&#x27;s fleet, four of them within two hours</li></ul></div>
+<h2>Explanation</h2><p>Validators withdrawing to 0xc494…2f57 are attributed to the ETH staking of eToro, with eToro as allocator. Because eToro runs the validators of its staking (decision 0362), they are also recorded as run by eToro. In December 2026 the address had 821 active validators with about 26,000 ETH. The attribution rests on the chain alone: eToro names no address, and eToro&#x27;s own address (decision 0199) is itself inferred.</p>
+<p><strong>Deposits.</strong> One account, 0x3ffa…55aa, made all 953 deposits to this address, from 3 July 2024 to 7 December 2026, and no deposit to any other address. It deposits directly, not through a staking provider&#x27;s contract. That is the same arrangement as eToro&#x27;s address, whose deposits all come from 0x1435…739f, an account that made its 2,600 deposits over exactly the same span. The two accounts act together: on 90 of the 102 days that 0x3ffa…55aa deposited, 0x1435…739f deposited too, and in 78 blocks both accounts&#x27; deposits were included.</p>
+<p><strong>Client builds.</strong> Since June 2026 the validators&#x27; blocks carry client codes, which record the execution and consensus client and the commit each was built from. The validators have taken up six builds, all with Geth as execution client, each within 15 hours of eToro&#x27;s fleet and four of them within two hours, on 15 June, 5 August, 19 August and 2 December 2026. Other operators ran these builds too, so the timing, not the builds, is the evidence. eToro&#x27;s fleet changes builds on its own schedule, which no identified operator follows (decision 0362).</p>
+<p><strong>Relay registrations.</strong> Like eToro&#x27;s address, this address registers its validators with MEV relays in a few batches, naming itself as fee recipient; the two addresses&#x27; registrations are signed at different times.</p>
+<p><strong>Limits.</strong> A firm depositing on the same days as eToro and running the same client releases on the same schedule would look the same, but the deposits of the two accounts coincide too closely, block by block, to be independent. The decision would change if eToro said this address is not part of its staking, or if 0x3ffa…55aa were shown to belong to someone else.</p>
+<h2>What would change it</h2><p>A statement or address list from eToro that excludes this address, or evidence that its depositing account belongs to someone else.</p>
+<h2>Evidence</h2><p class="muted">Transactions and contract calls anyone can repeat on their own node.</p><div class="card"><ul class="grounds"><li><span class="mono">0x3ffaf1cf45adaca069bb440d33278641c1ac55aa</span> — The account that made all 953 deposits to 0xc494…2f57, from 3 July 2024 to 7 December 2026, and no deposit to any other address</li><li><span class="mono">0x1435fbc64c0a026300313ff8ad73e384c801739f</span> — eToro&#x27;s depositing account (decisions 0199, 0362): 2,600 deposits over the same span, on 158 days</li><li><span class="mono">GE117ePR1756, GE117ePM5498, GE36a7PM1fc4, GE9621PM51b5, GE1df3PM96d4, GE1df3PM844d</span> — Taken up by this address on 9 June, 15 June, 5 August, 19 August, 3 November and 2 December 2026, each within 15 hours of eToro&#x27;s fleet</li><li><a href="0199-etoro-staking.html">0199-etoro-staking</a></li><li><a href="0362-etoro-runs-its-staking.html">0362-etoro-runs-its-staking</a></li></ul></div>
+<h2>Treemap boxes resting on it</h2><div class="table-wrap"><table><thead><tr><th>Box</th><th class="num">ETH now</th><th class="num">Peak ETH</th></tr></thead><tbody><tr><td>eToro › eToro staking › Withdraws to 0xc494…2f57</td><td class="num">26,272</td><td class="num">26,272</td></tr></tbody></table></div>
+<h2>Targets (1)</h2><details open><summary>The addresses or validators this decision covers</summary><ul style="list-style:none;padding:0"><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0xc494588aa736c18bb1e48204bf635d3519782f57">0xc494588aa736c18bb1e48204bf635d3519782f57</a></li></ul></details>
+</main>
+</body>
+</html>

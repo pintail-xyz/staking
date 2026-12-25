@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln: roles in the validator set</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<style>
+.chart { width: 100%; height: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; }
+.chart text { fill: var(--text-muted); font: 11px system-ui, sans-serif; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin: 6px 0 14px; }
+.legend i { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+.legend i.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 9px); }
+.chart .event { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .event-n { fill: var(--text-secondary); font-weight: 600; }
+ol.events { padding-left: 0; list-style: none; }
+ol.events li { margin: 4px 0; }
+ol.events .n { display: inline-block; min-width: 1.6em; font-weight: 600; color: var(--text-secondary); }
+</style><p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Entities</a></p>
+<h1>Kiln</h1>
+<p><span class="chip">staking provider</span> <span class="mono muted">kiln</span></p>
+<p><strong>How much ETH Kiln has had in each role recorded in this dataset, week by week, from
+the start of the beacon chain (1 December 2020) to 24 December 2026.</strong> Stake is the effective balance
+of active validators.</p>
+<ul><li><strong>Allocator</strong>: chose where the stake went. Counts the stake in the treemap boxes under Kiln. <span class="muted">Recorded for 92% of active stake.</span></li><li><strong>Operator</strong>: ran the validators. <span class="muted">Recorded for 89% of active stake.</span></li><li><strong>Custodian</strong>: held the stake on behalf of a client. <span class="muted">Recorded for 4.9% of active stake.</span></li><li><strong>Principal</strong>: owned the staked ETH. <span class="muted">Recorded for 6.5% of active stake.</span></li></ul>
+<p class="muted">Allocators are recorded for most stake. Operators, custodians and principals are recorded only where
+specific evidence names them, so their figures here (dashed on the charts) are lower bounds: no figure does not mean
+no role.</p>
+<h2>Its own roles</h2><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="ETH by role over time"><line class="grid" x1="52" x2="752" y1="218.0" y2="218.0"/><text x="46" y="222.0" text-anchor="end">0</text><line class="grid" x1="52" x2="752" y1="114.0" y2="114.0"/><text x="46" y="118.0" text-anchor="end">937k</text><line class="grid" x1="52" x2="752" y1="10.0" y2="10.0"/><text x="46" y="14.0" text-anchor="end">1.9M</text><text x="52.0" y="234" text-anchor="middle">2020</text><text x="177.9" y="234" text-anchor="middle">2022</text><text x="292.7" y="234" text-anchor="middle">2023</text><text x="407.5" y="234" text-anchor="middle">2024</text><text x="524.6" y="234" text-anchor="middle">2025</text><text x="639.4" y="234" text-anchor="middle">2026</text><line class="event" x1="96.2" x2="96.2" y1="10" y2="218"/><text class="event-n" x="99.2" y="20">1</text><line class="event" x1="350.1" x2="350.1" y1="10" y2="218"/><text class="event-n" x="353.1" y="20">2</text><polyline fill="none" stroke="#2a78d6" stroke-width="2" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.8,218.0 63.0,218.0 65.2,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.1,218.0 76.3,218.0 78.5,218.0 80.7,218.0 82.9,218.0 85.1,218.0 87.3,218.0 89.5,218.0 91.7,218.0 94.0,218.0 96.2,218.0 98.4,218.0 100.6,218.0 102.8,218.0 105.0,218.0 107.2,218.0 109.4,218.0 111.6,218.0 113.8,218.0 116.0,218.0 118.2,218.0 120.5,218.0 122.7,218.0 124.9,218.0 127.1,218.0 129.3,218.0 131.5,218.0 133.7,218.0 135.9,218.0 138.1,218.0 140.3,218.0 142.5,218.0 144.7,218.0 147.0,218.0 149.2,218.0 151.4,218.0 153.6,218.0 155.8,218.0 158.0,218.0 160.2,218.0 162.4,218.0 164.6,218.0 166.8,218.0 169.0,218.0 171.2,218.0 173.5,218.0 175.7,218.0 177.9,218.0 180.1,218.0 182.3,218.0 184.5,218.0 186.7,218.0 188.9,218.0 191.1,218.0 193.3,218.0 195.5,218.0 197.7,218.0 199.9,218.0 202.2,218.0 204.4,218.0 206.6,218.0 208.8,218.0 211.0,218.0 213.2,218.0 215.4,218.0 217.6,218.0 219.8,218.0 222.0,218.0 224.2,218.0 226.4,218.0 228.7,218.0 230.9,218.0 233.1,218.0 235.3,218.0 237.5,217.9 239.7,217.9 241.9,217.9 244.1,217.9 246.3,217.9 248.5,217.9 250.7,217.9 252.9,217.9 255.2,217.9 257.4,217.9 259.6,217.9 261.8,217.9 264.0,217.9 266.2,217.9 268.4,217.9 270.6,217.9 272.8,217.9 275.0,217.9 277.2,217.8 279.4,217.3 281.7,216.6 283.9,216.3 286.1,215.5 288.3,214.9 290.5,214.5 292.7,214.2 294.9,213.9 297.1,213.6 299.3,213.4 301.5,213.0 303.7,212.4 305.9,212.1 308.2,211.6 310.4,211.4 312.6,211.2 314.8,210.4 317.0,210.0 319.2,209.6 321.4,209.2 323.6,208.9 325.8,207.6 328.0,206.5 330.2,205.4 332.4,202.8 334.6,201.6 336.9,197.2 339.1,184.3 341.3,182.6 343.5,183.3 345.7,182.8 347.9,181.9 350.1,181.5 352.3,180.9 354.5,180.2 356.7,171.9 358.9,167.1 361.1,163.7 363.4,161.2 365.6,155.7 367.8,152.8 370.0,148.9 372.2,145.2 374.4,143.4 376.6,141.6 378.8,139.6 381.0,135.9 383.2,133.6 385.4,132.1 387.6,131.3 389.9,129.4 392.1,126.6 394.3,124.9 396.5,123.1 398.7,119.0 400.9,116.4 403.1,116.4 405.3,113.4 407.5,112.9 409.7,111.9 411.9,111.0 414.1,109.8 416.4,108.1 418.6,103.6 420.8,105.5 423.0,104.8 425.2,98.5 427.4,95.9 429.6,95.2 431.8,93.5 434.0,98.6 436.2,97.1 438.4,95.8 440.6,95.7 442.9,95.0 445.1,95.4 447.3,93.4 449.5,92.4 451.7,93.2 453.9,94.4 456.1,96.1 458.3,95.3 460.5,93.7 462.7,93.2 464.9,92.4 467.1,91.9 469.4,91.0 471.6,91.4 473.8,90.7 476.0,90.9 478.2,90.6 480.4,88.2 482.6,87.0 484.8,86.2 487.0,85.5 489.2,85.2 491.4,84.9 493.6,83.5 495.8,83.5 498.1,83.1 500.3,82.7 502.5,81.5 504.7,82.1 506.9,80.5 509.1,81.0 511.3,88.4 513.5,85.7 515.7,84.5 517.9,83.3 520.1,82.4 522.3,81.4 524.6,82.2 526.8,81.6 529.0,81.0 531.2,74.8 533.4,74.0 535.6,72.1 537.8,71.7 540.0,71.1 542.2,69.3 544.4,68.4 546.6,66.2 548.8,64.5 551.1,63.4 553.3,61.9 555.5,61.7 557.7,58.9 559.9,57.4 562.1,56.7 564.3,55.9 566.5,55.2 568.7,56.0 570.9,56.0 573.1,55.0 575.3,54.7 577.6,54.8 579.8,54.4 582.0,52.6 584.2,53.5 586.4,53.6 588.6,54.7 590.8,53.7 593.0,53.3 595.2,45.2 597.4,40.4 599.6,42.8 601.8,44.8 604.1,44.4 606.3,54.7 608.5,91.8 610.7,129.5 612.9,167.7 615.1,206.0 617.3,212.1 619.5,213.7 621.7,205.4 623.9,198.5 626.1,188.3 628.3,176.0 630.5,168.3 632.8,164.6 635.0,163.7 637.2,162.8 639.4,162.6 641.6,162.0 643.8,161.2 646.0,161.1 648.2,160.6 650.4,160.5 652.6,160.1 654.8,159.9 657.0,158.3 659.3,157.9 661.5,158.3 663.7,158.1 665.9,157.8 668.1,157.8 670.3,157.6 672.5,156.4 674.7,155.4 676.9,152.4 679.1,151.9 681.3,150.6 683.5,150.5 685.8,149.3 688.0,148.8 690.2,148.8 692.4,148.7 694.6,148.6 696.8,148.5 699.0,148.1 701.2,147.5 703.4,146.5 705.6,145.9 707.8,144.6 710.0,144.5 712.3,144.9 714.5,144.4 716.7,143.7 718.9,141.9 721.1,141.9 723.3,135.1 725.5,134.8 727.7,134.3 729.9,134.3 732.1,133.7 734.3,130.8 736.5,131.3 738.8,131.2 741.0,130.5 743.2,130.4 745.4,129.3 747.6,127.0 749.8,126.8 752.0,126.4"><title>Allocator</title></polyline><polyline fill="none" stroke="#e0742a" stroke-width="2" stroke-dasharray="6 3" points="52.0,218.0 54.2,218.0 56.4,218.0 58.6,218.0 60.8,218.0 63.0,218.0 65.2,218.0 67.5,218.0 69.7,218.0 71.9,218.0 74.1,218.0 76.3,218.0 78.5,218.0 80.7,218.0 82.9,218.0 85.1,218.0 87.3,218.0 89.5,218.0 91.7,218.0 94.0,218.0 96.2,218.0 98.4,218.0 100.6,217.6 102.8,217.6 105.0,217.6 107.2,217.6 109.4,215.9 111.6,215.9 113.8,215.8 116.0,215.8 118.2,215.3 120.5,215.1 122.7,212.7 124.9,212.7 127.1,212.5 129.3,212.5 131.5,212.5 133.7,212.5 135.9,209.1 138.1,202.0 140.3,202.0 142.5,201.0 144.7,199.3 147.0,199.3 149.2,199.3 151.4,199.3 153.6,199.3 155.8,199.3 158.0,199.3 160.2,199.3 162.4,199.3 164.6,199.3 166.8,199.3 169.0,199.3 171.2,199.3 173.5,199.3 175.7,199.3 177.9,199.3 180.1,199.3 182.3,199.3 184.5,199.3 186.7,199.3 188.9,199.3 191.1,199.3 193.3,199.3 195.5,199.3 197.7,199.3 199.9,199.3 202.2,199.1 204.4,195.6 206.6,195.6 208.8,195.6 211.0,195.6 213.2,195.6 215.4,195.2 217.6,195.1 219.8,193.7 222.0,192.3 224.2,191.8 226.4,191.8 228.7,191.8 230.9,191.8 233.1,191.8 235.3,191.8 237.5,191.7 239.7,191.7 241.9,191.7 244.1,191.7 246.3,191.7 248.5,191.7 250.7,191.7 252.9,191.7 255.2,191.7 257.4,191.7 259.6,191.7 261.8,191.7 264.0,191.7 266.2,191.7 268.4,191.7 270.6,191.7 272.8,191.7 275.0,191.7 277.2,191.6 279.4,191.0 281.7,190.4 283.9,190.0 286.1,189.3 288.3,188.6 290.5,188.3 292.7,188.0 294.9,187.7 297.1,187.3 299.3,187.1 301.5,186.7 303.7,186.2 305.9,185.8 308.2,185.4 310.4,185.1 312.6,184.9 314.8,184.2 317.0,183.8 319.2,183.4 321.4,183.0 323.6,182.7 325.8,181.4 328.0,180.3 330.2,179.2 332.4,176.5 334.6,175.3 336.9,170.9 339.1,158.0 341.3,156.3 343.5,157.0 345.7,156.4 347.9,155.3 350.1,154.1 352.3,152.7 354.5,151.6 356.7,142.7 358.9,137.4 361.1,133.7 363.4,130.4 365.6,124.2 367.8,120.8 370.0,116.4 372.2,111.9 374.4,108.9 376.6,106.0 378.8,103.9 381.0,101.9 383.2,99.6 385.4,99.6 387.6,98.8 389.9,97.1 392.1,94.7 394.3,93.1 396.5,91.3 398.7,87.2 400.9,84.5 403.1,84.5 405.3,81.5 407.5,80.7 409.7,79.7 411.9,78.8 414.1,77.3 416.4,74.8 418.6,70.2 420.8,71.7 423.0,70.6 425.2,63.6 427.4,60.3 429.6,59.6 431.8,57.9 434.0,63.0 436.2,61.4 438.4,60.0 440.6,60.2 442.9,59.5 445.1,59.7 447.3,56.9 449.5,56.0 451.7,57.0 453.9,57.7 456.1,57.3 458.3,56.6 460.5,55.3 462.7,54.8 464.9,54.5 467.1,54.0 469.4,53.2 471.6,53.4 473.8,52.9 476.0,53.2 478.2,53.0 480.4,50.8 482.6,49.7 484.8,49.0 487.0,48.5 489.2,48.3 491.4,48.1 493.6,46.8 495.8,47.1 498.1,46.7 500.3,46.6 502.5,45.4 504.7,46.0 506.9,44.5 509.1,45.2 511.3,52.7 513.5,49.9 515.7,48.8 517.9,48.0 520.1,47.2 522.3,46.4 524.6,47.3 526.8,46.8 529.0,46.4 531.2,40.4 533.4,39.7 535.6,38.1 537.8,37.8 540.0,37.3 542.2,35.7 544.4,34.8 546.6,32.8 548.8,31.1 551.1,30.0 553.3,28.6 555.5,28.6 557.7,25.9 559.9,24.6 562.1,24.1 564.3,23.4 566.5,23.0 568.7,24.0 570.9,24.1 573.1,23.1 575.3,22.9 577.6,23.1 579.8,22.5 582.0,20.8 584.2,21.8 586.4,22.2 588.6,23.6 590.8,22.6 593.0,22.5 595.2,14.6 597.4,10.0 599.6,12.5 601.8,14.6 604.1,14.5 606.3,37.7 608.5,81.7 610.7,125.4 612.9,165.9 615.1,205.8 617.3,212.2 619.5,213.7 621.7,205.4 623.9,198.5 626.1,188.2 628.3,176.0 630.5,168.2 632.8,164.6 635.0,163.7 637.2,162.8 639.4,162.5 641.6,161.9 643.8,161.2 646.0,161.1 648.2,160.6 650.4,160.4 652.6,160.1 654.8,159.9 657.0,158.2 659.3,157.8 661.5,158.3 663.7,158.1 665.9,157.7 668.1,157.7 670.3,157.5 672.5,156.3 674.7,155.4 676.9,152.2 679.1,151.7 681.3,150.4 683.5,150.2 685.8,149.0 688.0,148.5 690.2,148.5 692.4,148.4 694.6,148.3 696.8,148.2 699.0,147.9 701.2,147.2 703.4,146.2 705.6,145.6 707.8,144.3 710.0,144.2 712.3,144.6 714.5,144.1 716.7,143.4 718.9,141.6 721.1,141.5 723.3,134.7 725.5,134.4 727.7,133.9 729.9,133.9 732.1,133.3 734.3,130.4 736.5,130.9 738.8,130.8 741.0,130.1 743.2,130.0 745.4,128.9 747.6,126.6 749.8,126.4 752.0,126.4"><title>Operator</title></polyline></svg><div class="legend"><span><i class="" style="--c:#2a78d6"></i>Allocator</span><span><i class="dashed" style="--c:#e0742a"></i>Operator (recorded only in part)</span></div><div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">ETH now</th>
+<th class="num hide-sm">Validators now</th><th class="num">Peak ETH</th><th class="num hide-sm">Peak</th>
+<th class="num hide-sm">First seen</th><th class="num hide-sm">Last seen</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">825,787</td>
+<td class="num hide-sm">12,180</td><td class="num">1,600,528</td>
+<td class="num hide-sm">2025-08-26</td><td class="num hide-sm">2020-12-01</td>
+<td class="num hide-sm">now</td></tr><tr><td>Operator</td><td class="num">825,834</td>
+<td class="num hide-sm">12,197</td><td class="num">1,874,896</td>
+<td class="num hide-sm">2025-08-26</td><td class="num hide-sm">2020-12-01</td>
+<td class="num hide-sm">now</td></tr></tbody></table></div>
+<h2>Events</h2><p class="muted">Numbered as marked on the charts.</p><ol class="events"><li><span class="n">1</span> 14 April 2021: Added to Lido's registry as operator 1/8, named "SkillZ" (<a href="https://etherscan.io/tx/0xb03518d146f6caca58fc9d20e26733c9aa368d99678667be3e84384534b13d95">transaction</a>)</li><li><span class="n">2</span> 30 June 2023: Lido operator 1/8 renamed from "SkillZ" to "Kiln" in Lido's registry (<a href="https://etherscan.io/tx/0x66f156b9ff57174e514a06c1fa9e0306fd6ea9208b676a3e27d70ee3241f8e5e">transaction</a>)</li></ol><h2>Clients</h2><p class="muted">Blocks proposed in the last 90 days by the validators it
+allocates or operates now, and the execution and consensus clients their graffiti names (clients add a short code by
+default; operators can turn it off, so these are shares of the blocks that carry one).</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Blocks</th><th class="num">With codes</th>
+<th>Execution clients</th><th>Consensus clients</th></tr></thead><tbody><tr><td>Allocator</td><td class="num">10,718</td>
+<td class="num">96%</td><td>Nethermind 100%</td><td>Teku 100%, Grandine <1%</td></tr><tr><td>Operator</td><td class="num">10,774</td>
+<td class="num">96%</td><td>Nethermind 100%</td><td>Teku 100%, Grandine <1%</td></tr></tbody></table></div>
+<h2>Treemap boxes</h2><div class="table-wrap"><table><thead><tr><th>Box</th>
+<th class="num">ETH now</th><th class="num hide-sm">Peak ETH</th></tr></thead><tbody><tr><td>Kiln › Kiln direct staking › Deposited via 0x5768…867e</td><td class="num">434,566</td><td class="num hide-sm">566,002</td></tr><tr><td>Kiln › Kiln direct staking › Deposited via 0x9b8c…e394</td><td class="num">608</td><td class="num hide-sm">535,424</td></tr><tr><td>Kiln › Kiln direct staking › Deposited via 0x1e68…0270</td><td class="num">0</td><td class="num hide-sm">459,584</td></tr><tr><td>Kiln › Kiln direct staking › Deposited via 0x00a0…3bb9</td><td class="num">193,120</td><td class="num hide-sm">207,616</td></tr><tr><td>Kiln › Kiln direct staking › Deposited via 0x8659…aa83</td><td class="num">121,274</td><td class="num hide-sm">121,274</td></tr><tr><td>Kiln › Kiln-run validators (by graffiti) › Graffiti names Kiln</td><td class="num">70,411</td><td class="num hide-sm">114,020</td></tr><tr><td>Kiln › Kiln-run validators (by relay registrations) › Registration operator as allocator</td><td class="num">280</td><td class="num hide-sm">7,969</td></tr><tr><td>Kiln › Kiln-run validators (by graffiti on a shared withdrawal address) › Other rationales (35)</td><td class="num">5,528</td><td class="num hide-sm">5,528</td></tr></tbody></table></div>
+<h2>Protocol operators it runs</h2><ul><li>Kiln <span class="mono muted">lido/1/8</span></li></ul>
+<h2>Decisions naming it</h2><ul><li><a href="../decisions/0291-kiln-lido-operators.html">0291</a> Lido&#x27;s node operator 1/8 (&quot;Kiln&quot;) is run by Kiln.</li></ul>
+<h2>Identified addresses</h2><div class="table-wrap"><table><thead><tr><th>Address</th><th>Role</th>
+<th class="hide-sm">Basis</th></tr></thead><tbody><tr><td><a class="mono" href="https://etherscan.io/address/0x00a0be1bbc0c99898df7e6524bf16e893c1e3bb9">0x00a0be1bbc0c99898df7e6524bf16e893c1e3bb9</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0x1e68238ce926dec62b3fbc99ab06eb1d85ce0270">0x1e68238ce926dec62b3fbc99ab06eb1d85ce0270</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0x576834cb068e677db4aff6ca245c7bde16c3867e">0x576834cb068e677db4aff6ca245c7bde16c3867e</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0x8659eeff31cfcff580d37af8e7af250f8998aa83">0x8659eeff31cfcff580d37af8e7af250f8998aa83</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr><tr><td><a class="mono" href="https://etherscan.io/address/0x9b8c989ff27e948f55b53bb19b3cc1947852e394">0x9b8c989ff27e948f55b53bb19b3cc1947852e394</a></td><td>anchor</td><td class="hide-sm">asserted</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

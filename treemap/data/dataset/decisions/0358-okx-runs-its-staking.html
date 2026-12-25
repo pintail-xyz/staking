@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0358-okx-runs-its-staking: OKX runs the validators of its ETH staking itself, as its filings with Dubai&#x27;s regulator say, and they run as one fleet tha</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Decisions</a> › 0358-okx-runs-its-staking</p>
+<h1>OKX runs the validators of its ETH staking itself, as its filings with Dubai&#x27;s regulator say, and they run as one fleet that no other operator&#x27;s validators match.</h1>
+<p><span class="chip">Operator or owner</span><span class="chip">Service run by</span> <a href="../entities/okx.html">OKX</a> <span class="muted">from 2026-08-06, for <a href="../entities/okx.html">OKX staking</a></span> <span class="muted">· decided 2026-12-18</span></p>
+<p class="lede">Validators that OKX&#x27;s staking allocates are run by OKX, from the date of its filings (6 August 2026).</p>
+<h2>Grounds</h2><div class="card"><ul class="grounds"><li><span class="chip">First party</span>OKX&#x27;s BETH whitepaper, filed under its Dubai licence, says the issuer runs its own validators, within the OK group</li><li><span class="chip">First party</span>OKX&#x27;s risk statement for its liquid staking tokens says it uses no third-party validators or staking providers</li><li><span class="chip">On chain</span>OKX&#x27;s addresses change client builds together, and no identified operator&#x27;s validators changed with them</li><li><span class="chip">On chain</span>OKX deposits the validators itself, and the fee recipient they register with MEV relays is an address in OKX&#x27;s signed proof of reserves</li></ul></div>
+<h2>Explanation</h2><p><strong>OKX runs the validators of its ETH staking.</strong> Every validator the treemap places in OKX&#x27;s staking (decisions 0139 and 0324: about 5,900 active validators with 858,000 ETH in December 2026, nearly all withdrawing to 0xd5f8…7634 or 0xe839…506c) is recorded as run by OKX, unless other evidence names a different operator.</p>
+<p><strong>What OKX says.</strong> OKX&#x27;s Dubai entity, licensed by the Virtual Assets Regulatory Authority, published two documents on 6 August 2026 for BETH, its staked-ETH token. The <a href="https://www.okx.com/en-us/help/okx-middle-east-beth-whitepaper">BETH whitepaper</a> says that the issuer operates its own validators through which the ETH is staked, that the staking is carried out through validator infrastructure operated within the OK group, and that the issuer monitors the validators through its own performance dashboard. The <a href="https://www.okx.com/en-ae/help/okx-middle-east-lst-risk-disclosure-statement">risk disclosure statement</a> says that OKX stakes through validators it operates itself and uses no third-party validators or staking providers for these tokens. The whitepaper&#x27;s insolvency paragraph also refers to the issuer&#x27;s appointed staking infrastructure providers, but names none. The documents are written for OKX&#x27;s Dubai business; the chain shows that OKX&#x27;s staking runs as a single fleet across all its addresses.</p>
+<p><strong>What the chain shows.</strong> OKX deposits its validators from its own account, 0x5a00…3a11, which is in OKX&#x27;s signed proof of reserves, rather than through a staking provider&#x27;s deposit contract. In the blocks recorded here (from May 2025), the graffiti never names an operator: it is empty or carries only the execution and consensus client versions. From June 2026, when the versions appear, the validators at every OKX address ran the same builds and changed them together: the two main addresses completed one change within three hours of each other on 31 August 2026, and on 27 October 2026 the four addresses holding most of the stake made the next within a day, the smaller ones within days. No validator of an identified operator made the first of these changes, and the nearest on the second, Coinbase&#x27;s, changed about 42 hours earlier. The validators that register with MEV relays name 0xa27c…491f as their fee recipient, an address in OKX&#x27;s signed proof of reserves, which has passed on the payments it received since 2022 to other OKX wallets.</p>
+<p><strong>From when.</strong> From the publication of the documents, 6 August 2026. OKX&#x27;s validators before that date are taken to have been run by OKX too, from their activation, as the inferred method operator.continuity carries back an operator to a validator&#x27;s earlier stake.</p>
+<h2>What would change it</h2><p>OKX naming another company as running these validators, or a part of this stake running a fleet distinct from the rest.</p>
+<h2>Evidence</h2><p class="muted">Transactions and contract calls anyone can repeat on their own node.</p><div class="card"><ul class="grounds"><li><span class="mono">0x5a0036bcab4501e70f086c634e2958a8beae3a11</span> — OKX&#x27;s deposit account (in OKX&#x27;s signed proof of reserves), which deposited most of the validators directly</li><li><span class="mono">0xa27cef8af2b6575903b676e5644657fae96f491f</span> — Fee recipient OKX&#x27;s validators register with MEV relays; in OKX&#x27;s signed proof of reserves</li></ul></div>
+<h2>Sources</h2><div class="card"><a href="https://www.okx.com/en-us/help/okx-middle-east-beth-whitepaper">OKX Middle East BETH Whitepaper, dated 6 August 2026</a><div class="muted" style="font-size:13px">OKX Middle East (VARA-licensed issuer) · the entity&#x27;s own · retrieved 2026-12-18</div><p class="excerpt">The Issuer operates its own validators through which the underlying ETH is staked [...] Staking of the underlying ETH on the Ethereum network is carried out through validator infrastructure operated within the OK group. [...] The Issuer operates its own validator infrastructure that participates in the Ethereum network on the same basis as other validators. [...] The Issuer monitors validator performance on an ongoing basis through its own internal validator performance dashboard.</p><div class="muted mono">sha256 33feca452ed9f81e40c8f6205be97816336337fe202fb9af880a5e380a5ef19a</div></div><div class="card"><a href="https://www.okx.com/en-ae/help/okx-middle-east-lst-risk-disclosure-statement">OKX Middle East LST Risk Disclosure Statement, published 6 August 2026</a><div class="muted" style="font-size:13px">OKX Middle East (VARA-licensed issuer) · the entity&#x27;s own · retrieved 2026-12-18</div><p class="excerpt">We perform staking through validators that we operate ourselves; we do not use third-party validators or third-party staking providers for the LSTs.</p><div class="muted mono">sha256 62f7fb81c74bdba6a3186fb18e681e2a1d594bc5e64b8288e261ea61fcdbced7</div></div><div class="card"><a href="https://static.okx.com/cdn/okx/por/chain/por_csv_2026100300_V4.zip">OKX Proof of Reserves wallet file, snapshot of 3 October 2026 (por_csv_2026100300_V4)</a><div class="muted" style="font-size:13px">OKX · the entity&#x27;s own · retrieved 2026-10-21</div><p class="excerpt">ETH,Native ETH Staking,ETH,26105551,0x800065c9…ab8f,32.012828438000000000,I am an OKX address,0x91ff6f6a…14901b,,,0xe839a3e9efb32c6a56ab7128e51056585275506c,</p><div class="muted mono">sha256 5230bd14fe64f688c5fd480006f714e746a12b6065ac9d683ca02b89852e9e07</div></div>
+</main>
+</body>
+</html>

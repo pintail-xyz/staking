@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0370-golem-network-runs-its-staking: Golem Network runs the validators of its own staking pools, on its own infrastructure, as its blog describes.</title>
+<style>
+:root { color-scheme: light; --surface-0: #f4f3f0; --surface-1: #fcfcfb; --border: #d9d8d3; --text-primary: #0b0b0b;
+        --text-secondary: #52514e; --text-muted: #77766f; --accent: #2a78d6; --chip: #ebe9e4; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19;
+    --border: #3a3a37; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5;
+    --chip: #2a2a28; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --surface-0: #121211; --surface-1: #1a1a19; --border: #3a3a37;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958c; --accent: #3987e5; --chip: #2a2a28; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+       font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 4px 0 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 8px; color: var(--text-secondary);
+     text-transform: uppercase; letter-spacing: 0.04em; }
+p { margin: 0 0 12px; }
+.crumbs { font-size: 13px; color: var(--text-muted); }
+.lede { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--chip); font-size: 12px;
+        color: var(--text-secondary); margin-right: 4px; white-space: nowrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+        margin: 0 0 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px;
+        min-width: 140px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-muted); }
+ul.grounds { list-style: none; padding: 0; margin: 0; }
+ul.grounds li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+ul.grounds li:last-child { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface-1); font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap; user-select: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+details summary { cursor: pointer; color: var(--accent); }
+.excerpt { border-left: 3px solid var(--border); padding: 2px 0 2px 10px; color: var(--text-secondary);
+           font-size: 14px; white-space: pre-wrap; }
+input[type=search] { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid var(--border);
+                     border-radius: 6px; background: var(--surface-1); color: var(--text-primary); margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+<script data-goatcounter="https://pintail.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="../../../../">All charts</a> › <a href="../../../">Stake treemap</a> › <a href="../">Dataset</a> › <a href="./">Decisions</a> › 0370-golem-network-runs-its-staking</p>
+<h1>Golem Network runs the validators of its own staking pools, on its own infrastructure, as its blog describes.</h1>
+<p><span class="chip">Attribution</span><span class="chip">Operator</span> <a href="../entities/golem-network.html">Golem Network</a> <span class="muted">· decided 2026-12-22</span></p>
+<p class="lede">Validators withdrawing to Golem Network&#x27;s Staking Pools A to D are run by Golem Network.</p>
+<h2>Grounds</h2><div class="card"><ul class="grounds"><li><span class="chip">First party</span>Golem Network said it would solo stake part of its reserves</li><li><span class="chip">First party</span>Its summary describes depositing into validators within its own infrastructure and testing its own hardware and clients</li><li><span class="chip">On chain</span>The four pools&#x27; blocks have carried the same Nimbus releases, adopted together, since 2024</li></ul></div>
+<h2>Explanation</h2><p>Validators withdrawing to Golem Network&#x27;s Staking Pools A to D (decision 0369: 4,250 active validators with 136,000 ETH in December 2026) are run by Golem Network itself. Golem Network remains their allocator; this decision records the operator.</p>
+<p><strong>What Golem Network says.</strong> <a href="https://blog.golem.network/golem-eth-staking-tests/">Its announcement of June 2024</a> says it planned to solo stake. <a href="https://blog.golem.network/eth-staking-tests-summary/">Its summary of September 2024</a> sets out its aim to deposit ETH &quot;into validators within our infrastructure&quot;, describes comparing execution and consensus clients and hardware, including a Raspberry Pi 5, on its own nodes, and names no staking provider.</p>
+<p><strong>On chain.</strong> Since 2024 the four pools&#x27; blocks have carried Nimbus version strings, the pools moving to each new release together, consistent with one fleet.</p>
+<p>The decision would change with Golem Network naming another company as running these validators, or their blocks naming another operator.</p>
+<h2>What would change it</h2><p>Golem Network naming another company as running these validators, or their blocks naming another operator.</p>
+<h2>Evidence</h2><p class="muted">Transactions and contract calls anyone can repeat on their own node.</p><div class="card"><ul class="grounds"><li><a href="0369-golem-network-staking.html">0369-golem-network-staking</a></li></ul></div>
+<h2>Sources</h2><div class="card"><a href="https://blog.golem.network/eth-staking-tests-summary/">Golem Network ETH Solo Staking Tests: Summary (Golem Network blog, 18 September 2024)</a><div class="muted" style="font-size:13px">Golem Network (blog.golem.network) · the entity&#x27;s own · retrieved 2026-12-22</div><p class="excerpt">Establish a secure and scalable method of depositing ETH into validators within our infrastructure [...] Staking Pool A - Tests at scale Deposit address : 0x9b900Ed2086c1Bd97F70A264b631A2cb1A0aD943 Withdrawal address : 0x4297cc867B85B63297c34af4268ced9CaFC66F5a Current validators count : 2000 [...] Staking Pool B [...] Withdrawal address : 0x485aD74f70eA3ad814D1dfE7A9284085499DE682 Current validators count : 500 [...] Staking Pool C [...] Withdrawal address : 0x3dD89506d79f53DaD1B252fb9301Bc95C9792354 Current validators count : 500 [...] Staking Pool D - Golem Ecosystem Fund Deposit address : 0xFC6E18E22Ad11592494B3D541bA25Af63A807527 Withdrawal address : 0xFC6E18E22Ad11592494B3D541bA25Af63A807527 Current validators count : 1250</p><div class="muted mono">sha256 440e208be2720c4d8411ba69f62cf10f71158c7f989c0f90916f1d3298c4a9b3</div></div><div class="card"><a href="https://blog.golem.network/golem-eth-staking-tests/">Golem ETH Staking Tests (Golem Network blog, 18 June 2024)</a><div class="muted" style="font-size:13px">Golem Network (blog.golem.network) · the entity&#x27;s own · retrieved 2026-12-22</div><p class="excerpt">Golem Network has moved a non-trivial but small portion of its reserves to initiate ETH staking tests [...] We intend to stake part of our ETH reserves to generate yield that will be used for operational activities [...] To show our support for Ethereum&#x27;s decentralization efforts, we are planning to solo stake.</p><div class="muted mono">sha256 a079e7f7427fcaa56ca6b2218cee0e9862b2fcfcb64bbce8c991f962e744abf7</div></div>
+<h2>Targets (4)</h2><details open><summary>The addresses or validators this decision covers</summary><ul style="list-style:none;padding:0"><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0x4297cc867b85b63297c34af4268ced9cafc66f5a">0x4297cc867b85b63297c34af4268ced9cafc66f5a</a></li><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0x485ad74f70ea3ad814d1dfe7a9284085499de682">0x485ad74f70ea3ad814d1dfe7a9284085499de682</a></li><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0x3dd89506d79f53dad1b252fb9301bc95c9792354">0x3dd89506d79f53dad1b252fb9301bc95c9792354</a></li><li><span class="chip">withdrawal address</span><a class="mono" href="https://etherscan.io/address/0xfc6e18e22ad11592494b3d541ba25af63a807527">0xfc6e18e22ad11592494b3d541ba25af63a807527</a></li></ul></details>
+</main>
+</body>
+</html>
